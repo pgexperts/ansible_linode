@@ -94,10 +94,107 @@ SPECDOC_META = SpecDocMeta(
 CREATE_FIELDS = {"label", "ipv4", "ipv6"}
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Create, read, and update a Linode VPC Subnet.
+module: vpc_subnet
+notes: []
+options:
+  ipv4:
+    description:
+    - The IPV4 range for this subnet in CIDR format.
+    required: false
+    type: str
+  ipv6:
+    description:
+    - The IPv6 ranges of this subnet.
+    - 'NOTE: IPv6 VPCs may not currently be available to all users.'
+    elements: dict
+    required: false
+    suboptions:
+      range:
+        description:
+        - An existing IPv6 prefix owned by the current account or a forward slash
+          (/) followed by a valid prefix length. If unspecified, a range with the
+          default prefix will be allocated for this VPC.
+        required: false
+        type: str
+    type: list
+  label:
+    description:
+    - This VPC's unique label.
+    required: true
+    type: str
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The state of this token.
+    required: true
+    type: str
+  vpc_id:
+    description:
+    - The ID of the parent VPC for this subnet.
+    required: true
+    type: int
+requirements:
+- python >= 3
+short_description: Create, read, and update a Linode VPC Subnet.
 """
 EXAMPLES = r"""
+- name: Create a VPC subnet
+  linode.cloud.vpc_subnet:
+    vpc_id: 12345
+    label: my-subnet
+    ipv4: 10.0.0.0/24
+    state: present
+- name: Create a VPC subnet with an auto-allocated IPv6 range
+  linode.cloud.vpc_subnet:
+    vpc_id: 12345
+    label: my-subnet
+    ipv6:
+    - range: auto
+    state: present
+- name: Delete a VPC Subnet
+  linode.cloud.vpc_subnet:
+    vpc_id: 12345
+    label: my-subnet
+    state: absent
 """
 RETURN = r"""
+subnet:
+  description: The VPC in JSON serialized form.
+  returned: always
+  sample:
+  - created: '2023-08-31T18:53:04'
+    databases:
+    - id: 1234567
+      ipv4_range: 10.0.0.16/28
+      ipv6_range: 2001:db8:1234:1::/64
+    id: 271
+    ipv4: 10.0.0.0/24
+    ipv6:
+    - range: 2001:db8:acad:300::/56
+    label: test-subnet
+    linodes:
+    - id: 1234567
+      interfaces:
+      - active: true
+        config_id: 123456
+        id: 123456
+    updated: '2023-08-31T18:53:04'
+  type: dict
 """
 
 

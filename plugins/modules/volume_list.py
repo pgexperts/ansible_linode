@@ -92,10 +92,96 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- List and filter on Linode Volumes.
+module: volume_list
+notes: []
+options:
+  count:
+    description:
+    - The number of results to return.
+    - If undefined, all results will be returned.
+    required: false
+    type: int
+  filters:
+    description:
+    - A list of filters to apply to the resulting volumes.
+    elements: dict
+    required: false
+    suboptions:
+      name:
+        description:
+        - The name of the field to filter on.
+        - 'Valid filterable attributes can be found here: https://techdocs.akamai.com/linode-api/reference/get-volumes'
+        required: true
+        type: str
+      values:
+        description:
+        - A list of values to allow for this field.
+        - Fields will pass this filter if at least one of these values matches.
+        elements: str
+        required: true
+        type: list
+    type: list
+  order:
+    choices:
+    - desc
+    - asc
+    default: asc
+    description:
+    - The order to list volumes in.
+    required: false
+    type: str
+  order_by:
+    description:
+    - The attribute to order volumes by.
+    required: false
+    type: str
+requirements:
+- python >= 3
+short_description: List and filter on Linode Volumes.
 """
 EXAMPLES = r"""
+- name: List all of the volumes that the user is allowed to view
+  linode.cloud.volume_list: {}
+- name: Resolve all volumes that the user is allowed to view
+  linode.cloud.volume_list:
+    filters:
+    - name: label
+      values: myVolumeLabel
 """
 RETURN = r"""
+volumes:
+  description: The returned volumes.
+  elements: dict
+  returned: always
+  sample:
+  - - created: '2018-01-01T00:01:01'
+      filesystem_path: /dev/disk/by-id/scsi-0Linode_Volume_my-volume
+      hardware_type: nvme
+      id: 12345
+      label: my-volume
+      linode_id: 12346
+      linode_label: linode123
+      region: us-east
+      size: 30
+      status: active
+      tags:
+      - example tag
+      - another example
+      updated: '2018-01-01T00:01:01'
+  type: list
 """
 
 

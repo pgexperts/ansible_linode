@@ -132,10 +132,173 @@ SPECDOC_META = SpecDocMeta(
 MUTABLE_FIELDS = {"description", "tags"}
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Manage a Linode Image.
+module: image
+notes: []
+options:
+  cloud_init:
+    default: false
+    description:
+    - Whether this image supports cloud-init.
+    required: false
+    type: bool
+  description:
+    description:
+    - A description for the Image.
+    required: false
+    type: str
+  disk_id:
+    description:
+    - The ID of the disk to clone this image from.
+    required: false
+    type: int
+  label:
+    description:
+    - This Image's unique label.
+    required: true
+    type: str
+  recreate:
+    default: false
+    description:
+    - If true, the image with the given label will be deleted and recreated
+    required: false
+    type: bool
+  region:
+    default: us-east
+    description:
+    - The Linode region to upload this image to.
+    required: false
+    type: str
+  replica_regions:
+    description:
+    - 'A list of regions that customer wants to replicate this image in. At least
+      one available region must be provided and only core regions allowed. Existing
+      images in the regions not passed will be removed. '
+    elements: str
+    required: false
+    type: list
+  source_file:
+    description:
+    - An image file to create this image with.
+    required: false
+    type: str
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The state of this Image.
+    required: true
+    type: str
+  tags:
+    description:
+    - A list of customized tags of this new Image.
+    elements: str
+    required: false
+    type: list
+  wait:
+    default: true
+    description:
+    - Wait for the image to have status `available` before returning.
+    required: false
+    type: bool
+  wait_for_replications:
+    default: false
+    description:
+    - Wait for the all the replications `available` before returning.
+    required: false
+    type: bool
+  wait_timeout:
+    default: 600
+    description:
+    - The amount of time, in seconds, to wait for an image to have status `available`.
+    required: false
+    type: int
+requirements:
+- python >= 3
+short_description: Manage a Linode Image.
 """
 EXAMPLES = r"""
+- name: Create a basic image from an existing disk
+  linode.cloud.image:
+    label: my-image
+    description: Created using Ansible!
+    disk_id: 12345
+    tags:
+    - test
+    state: present
+- name: Create a basic image from a file
+  linode.cloud.image:
+    label: my-image
+    description: Created using Ansible!
+    source_file: myimage.img.gz
+    tags:
+    - test
+    state: present
+- name: Replicate an image
+  linode.cloud.image:
+    label: my-image
+    description: Created using Ansible!
+    disk_id: 12345
+    tags:
+    - test
+    replica_regions:
+    - us-east
+    - us-central
+    state: present
+- name: Delete an image
+  linode.cloud.image:
+    label: my-image
+    state: absent
 """
 RETURN = r"""
+image:
+  description: The Image in JSON serialized form.
+  returned: always
+  sample:
+  - capabilities:
+    - cloud-init
+    - distributed-sites
+    created: '2021-08-14T22:44:02'
+    created_by: linode
+    deprecated: false
+    description: Example image description.
+    eol: '2026-07-01T04:00:00'
+    expiry: null
+    id: private/15
+    image_sharing:
+      shared_by: null
+      shared_with:
+        sharegroup_count: 0
+        sharegroup_list_url: /images/private/15/sharegroups
+    is_public: false
+    is_shared: false
+    label: Debian 11
+    regions:
+    - region: us-iad
+      status: available
+    size: 2500
+    status: available
+    tags:
+    - repair-image
+    - fix-1
+    total_size: 1234567
+    type: manual
+    updated: '2021-08-14T22:44:02'
+    vendor: Debian
+  type: dict
 """
 
 

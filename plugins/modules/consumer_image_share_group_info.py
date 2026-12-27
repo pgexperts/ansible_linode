@@ -42,10 +42,50 @@ module = InfoModule(
 SPECDOC_META = module.spec
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get info about a Linode Image Share Group.
+module: consumer_image_share_group_info
+notes: []
+options:
+  token_uuid:
+    description:
+    - The ID of the Token for this resource.
+    required: true
+    type: str
+requirements:
+- python >= 3
+short_description: Get info about a Linode Image Share Group.
 """
 EXAMPLES = r"""
+- name: Get info about an Image Share Group by a Consumer's Token UUID
+  linode.cloud.consumer_image_share_group_info:
+    token_uuid: 1433863e-16a4-47b5-b829-ac0f35c13278
 """
 RETURN = r"""
+image_share_group:
+  description: The returned Image Share Group.
+  returned: always
+  sample:
+  - created: '2025-04-14T22:44:02'
+    description: Group of base operating system images and engineers used for CI/CD
+      pipelines and infrastructure automation
+    id: 1
+    is_suspended: false
+    label: DevOps Base Images
+    updated: '2025-04-14T22:44:03'
+    uuid: 1533863e-16a4-47b5-b829-ac0f35c13278
+  type: dict
 """
 
 if __name__ == "__main__":

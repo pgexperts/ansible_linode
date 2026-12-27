@@ -23,10 +23,50 @@ module = ListModule(
 SPECDOC_META = module.spec
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- List Object Storage Global Quotas.
+module: object_storage_global_quota_list
+notes: []
+options:
+  count:
+    description:
+    - The number of Object Storage Global Quotas to return.
+    - If undefined, all results will be returned.
+    required: false
+    type: int
+requirements:
+- python >= 3
+short_description: List Object Storage Global Quotas.
 """
 EXAMPLES = r"""
+- name: List all Object Storage global quotas for the current account
+  linode.cloud.object_storage_global_quota_list: null
 """
 RETURN = r"""
+object_storage_global_quotas:
+  description: The returned Object Storage Global Quotas.
+  elements: dict
+  returned: always
+  sample:
+  - - description: Current number of access keys per account
+      has_usage: true
+      quota_id: keys
+      quota_limit: 100
+      quota_name: Number of Access Keys
+      quota_type: keys
+      resource_metric: key
+  type: list
 """
 
 if __name__ == "__main__":

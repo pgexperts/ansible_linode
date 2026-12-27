@@ -93,10 +93,85 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- List and filter on Managed Database engine types.
+module: database_engine_list
+notes: []
+options:
+  count:
+    description:
+    - The number of results to return.
+    - If undefined, all results will be returned.
+    required: false
+    type: int
+  filters:
+    description:
+    - A list of filters to apply to the resulting database engine types.
+    elements: dict
+    required: false
+    suboptions:
+      name:
+        description:
+        - The name of the field to filter on.
+        - 'Valid filterable attributes can be found here: https://techdocs.akamai.com/linode-api/reference/get-databases-engines'
+        required: true
+        type: str
+      values:
+        description:
+        - A list of values to allow for this field.
+        - Fields will pass this filter if at least one of these values matches.
+        elements: str
+        required: true
+        type: list
+    type: list
+  order:
+    choices:
+    - desc
+    - asc
+    default: asc
+    description:
+    - The order to list database engine types in.
+    required: false
+    type: str
+  order_by:
+    description:
+    - The attribute to order database engine types by.
+    required: false
+    type: str
+requirements:
+- python >= 3
+short_description: List and filter on Managed Database engine types.
 """
 EXAMPLES = r"""
+- name: List all of the available Managed Database engine types
+  linode.cloud.database_engine_list: {}
+- name: Resolve all Database engine types
+  linode.cloud.database_engine_list:
+    filters:
+    - name: engine
+      values: mysql
 """
 RETURN = r"""
+engines:
+  description: The returned database engine types.
+  elements: dict
+  returned: always
+  sample:
+  - - engine: mysql
+      id: mysql/8.0.30
+      version: 8.0.30
+  type: list
 """
 
 

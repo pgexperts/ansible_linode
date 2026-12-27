@@ -65,10 +65,80 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Manage a Linode Token.
+- 'NOTE: The full Personal Access Token is only returned when a new token has been
+  created.'
+module: token
+notes: []
+options:
+  expiry:
+    description:
+    - When this token should be valid until.
+    required: false
+    type: str
+  label:
+    description:
+    - This token's unique label.
+    required: true
+    type: str
+  scopes:
+    description:
+    - The OAuth scopes to create the token with.
+    required: false
+    type: str
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The state of this token.
+    required: true
+    type: str
+requirements:
+- python >= 3
+short_description: 'Manage a Linode Token. NOTE: The full Personal Access Token is
+  only returned when a new token has been created.'
 """
 EXAMPLES = r"""
+- name: Create a simple token
+  linode.cloud.token:
+    label: my-token
+    state: present
+- name: Create a token with expiry date and scopes
+  linode.cloud.token:
+    label: my-token
+    expiry: 2022-07-09 16:59:26
+    scope: '*'
+    state: present
+- name: Delete a token
+  linode.cloud.token:
+    label: my-token
+    state: absent
 """
 RETURN = r"""
+token:
+  description: The token in JSON serialized form.
+  returned: always
+  sample:
+  - created: '2018-01-01T00:01:01'
+    expiry: '2018-01-01T13:46:32'
+    id: 123
+    label: linode-cli
+    scopes: '*'
+    token: abcdefghijklmnop
+  type: dict
 """
 
 

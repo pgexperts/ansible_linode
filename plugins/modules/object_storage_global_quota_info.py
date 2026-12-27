@@ -70,10 +70,56 @@ module = InfoModule(
 SPECDOC_META = module.spec
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get info about a Linode Object Storage Global Quota.
+module: object_storage_global_quota_info
+notes: []
+options:
+  quota_id:
+    description:
+    - The Quota ID of the Object Storage Global Quota to resolve.
+    required: true
+    type: str
+requirements:
+- python >= 3
+short_description: Get info about a Linode Object Storage Global Quota.
 """
 EXAMPLES = r"""
+- name: Get info about an Object Storage global quota
+  linode.cloud.object_storage_global_quota_info:
+    quota_id: keys
 """
 RETURN = r"""
+object_storage_global_quota:
+  description: The returned Object Storage Global Quota.
+  returned: always
+  sample:
+  - description: Current number of access keys per account
+    has_usage: true
+    quota_id: keys
+    quota_limit: 100
+    quota_name: Number of Access Keys
+    quota_type: keys
+    resource_metric: key
+  type: dict
+quota_usage:
+  description: The returned Quota Usage.
+  returned: always
+  sample:
+  - quota_limit: 100
+    usage: 47
+  type: dict
 """
 
 if __name__ == "__main__":

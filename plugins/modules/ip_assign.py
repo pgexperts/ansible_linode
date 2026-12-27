@@ -65,10 +65,65 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Assign IPs to Linodes in a given Region.
+- 'The following restrictions apply:'
+- ' - All Linodes involved must have at least one public IPv4 address after assignment.'
+- ' - Linodes may have no more than one assigned private IPv4 address.'
+- ' - Linodes may have no more than one assigned IPv6 range.'
+module: ip_assign
+notes: []
+options:
+  assignments:
+    description:
+    - List of assignments to make.
+    elements: dict
+    required: true
+    suboptions:
+      address:
+        description:
+        - The IPv4 address or IPv6 range.
+        required: true
+        type: str
+      linode_id:
+        description:
+        - ID of the Linode.
+        required: true
+        type: int
+    type: list
+  region:
+    description:
+    - The Region to operate in.
+    required: true
+    type: str
+requirements:
+- python >= 3
+short_description: 'Assign IPs to Linodes in a given Region. The following restrictions
+  apply:  - All Linodes involved must have at least one public IPv4 address after
+  assignment.  - Linodes may have no more than one assigned private IPv4 address.  -
+  Linodes may have no more than one assigned IPv6 range.'
 """
 EXAMPLES = r"""
+- name: Assign IP to Linode
+  linode.cloud.ip_assign:
+    region: us-east
+    assignments:
+    - address: 0.0.0.0
+      linode_id: 123
 """
 RETURN = r"""
+{}
 """
 
 

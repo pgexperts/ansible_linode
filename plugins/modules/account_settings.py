@@ -76,10 +76,72 @@ SPECDOC_META = SpecDocMeta(
 MUTABLE_FIELDS = {"backups_enabled", "network_helper", "maintenance_policy"}
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Returns information related to your Account settings.
+module: account_settings
+notes: []
+options:
+  backups_enabled:
+    description:
+    - Account-wide backups default. If true, all Linodes created will automatically
+      be enrolled in the Backups service. If false, Linodes will not be enrolled by
+      default, but may still be enrolled on creation or later.
+    required: false
+    type: bool
+  maintenance_policy:
+    choices:
+    - linode/migrate
+    - linode/power_off_on
+    description:
+    - The Slug of the maintenance policy associated with the account.
+    required: false
+    type: str
+  network_helper:
+    description:
+    - Enables network helper across all users by default for new Linodes and Linode
+      Configs.
+    required: false
+    type: bool
+  state:
+    choices:
+    - present
+    description:
+    - The state of Account Settings.
+    required: true
+    type: str
+requirements:
+- python >= 3
+short_description: Returns information related to your Account settings.
 """
 EXAMPLES = r"""
+- name: Retrieve
+  linode.cloud.account_settings:
+    state: present
 """
 RETURN = r"""
+account_settings:
+  description: Account Settings in JSON serialized form.
+  returned: always
+  sample:
+  - backups_enabled: true
+    interfaces_for_new_linodes: linode_only
+    longview_subscription: longview-3
+    maintenance_policy: linode/migrate
+    managed: true
+    network_helper: false
+    object_storage: active
+  type: dict
 """
 
 

@@ -51,10 +51,96 @@ module = InfoModule(
 SPECDOC_META = module.spec
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get info about a Linode User.
+module: user_info
+notes: []
+options:
+  username:
+    description:
+    - The Username of the User to resolve.
+    required: true
+    type: str
+requirements:
+- python >= 3
+short_description: Get info about a Linode User.
 """
 EXAMPLES = r"""
+- name: Get info about a user
+  linode.cloud.user_info:
+    username: my-cool-user
 """
 RETURN = r"""
+grants:
+  description: The returned Grants.
+  returned: always
+  sample:
+  - domain:
+    - id: 123
+      label: example-entity
+      permissions: read_only
+    global:
+      account_access: read_only
+      add_databases: true
+      add_domains: true
+      add_firewalls: true
+      add_images: true
+      add_linodes: true
+      add_longview: true
+      add_nodebalancers: true
+      add_stackscripts: true
+      add_volumes: true
+      cancel_account: false
+      longview_subscription: true
+    image:
+    - id: 123
+      label: example-entity
+      permissions: read_only
+    linode:
+    - id: 123
+      label: example-entity
+      permissions: read_only
+    longview:
+    - id: 123
+      label: example-entity
+      permissions: read_only
+    nodebalancer:
+    - id: 123
+      label: example-entity
+      permissions: read_only
+    stackscript:
+    - id: 123
+      label: example-entity
+      permissions: read_only
+    volume:
+    - id: 123
+      label: example-entity
+      permissions: read_only
+  type: dict
+user:
+  description: The returned User.
+  returned: always
+  sample:
+  - email: example_user@linode.com
+    restricted: true
+    ssh_keys:
+    - home-pc
+    - laptop
+    tfa_enabled: null
+    user_type: default
+    username: example_user
+  type: dict
 """
 
 if __name__ == "__main__":

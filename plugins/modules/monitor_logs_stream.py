@@ -149,10 +149,153 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Create, update, and delete Monitor Logs Streams.
+- A stream defines a flow of logs (like audit logs) to a specific destination.
+module: monitor_logs_stream
+notes: []
+options:
+  destinations:
+    description:
+    - List of unique identifiers for the sync points that will receive logs data.
+    - At the moment only a single destination is supported by the API.
+    elements: int
+    required: false
+    type: list
+  details:
+    description:
+    - Additional details for the stream, based on the selected type.
+    - Currently, this only applies to streams with a type of ``lke_audit_logs``.
+    required: false
+    suboptions:
+      cluster_ids:
+        description:
+        - The unique identifiers for each LKE enterprise cluster.
+        elements: int
+        required: false
+        type: list
+      is_auto_add_all_clusters_enabled:
+        default: false
+        description:
+        - When set to ``true``, newly added LKE enterprise clusters on your account
+          will be included in the stream. If ``false``, only existing LKE enterprise
+          clusters are included.
+        required: false
+        type: bool
+    type: dict
+  id:
+    description:
+    - The ID of the logs stream. Used to identify an existing stream to update or
+      delete.
+    required: false
+    type: int
+  label:
+    description:
+    - The name of the stream. This is used for display purposes in Akamai Cloud Manager.
+    required: false
+    type: str
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The desired state of the logs stream.
+    required: true
+    type: str
+  status:
+    choices:
+    - active
+    - inactive
+    description:
+    - The availability status of the stream.
+    - While creating or updating, you can pass ``active`` or ``inactive``.
+    - Note that the API might return ``provisioning`` while it is being set up.
+    required: false
+    type: str
+  type:
+    choices:
+    - audit_logs
+    - lke_audit_logs
+    description:
+    - The type of stream. This can be ``audit_logs`` for logs consisting of all of
+      the control plane operations for the services in your Linodes, or ``lke_audit_logs``
+      for log data for your Linode Kubernetes Engine (LKE) enterprise clusters.
+    required: false
+    type: str
+  wait:
+    default: false
+    description:
+    - Wait for the stream to finish provisioning before returning.
+    required: false
+    type: bool
+  wait_timeout:
+    default: 600
+    description:
+    - Time in seconds to wait for the stream to finish provisioning.
+    required: false
+    type: int
+requirements:
+- python >= 3
+short_description: Create, update, and delete Monitor Logs Streams. A stream defines
+  a flow of logs (like audit logs) to a specific destination.
 """
 EXAMPLES = r"""
+- name: Create a new monitor logs stream
+  linode.cloud.monitor_logs_stream:
+    label: my-audit-logs
+    type: audit_logs
+    status: active
+    destinations:
+    - 12345
+    state: present
+- name: Update an existing stream's destinations
+  linode.cloud.monitor_logs_stream:
+    id: 9876
+    label: my-audit-logs-updated
+    destinations:
+    - 54321
+    state: present
+- name: Delete a monitor logs stream
+  linode.cloud.monitor_logs_stream:
+    id: 9876
+    state: absent
 """
 RETURN = r"""
+stream:
+  description:
+  - A dictionary containing the details of the monitor logs stream.
+  returned: always
+  sample:
+  - created: '2025-03-20 01:41:09'
+    created_by: John Q. Linode
+    destinations:
+    - details:
+        access_key_id: '123'
+        bucket_name: primary-bucket
+        host: primary-bucket-1.us-iad-12.linodeobjects.com
+        path: audit-logs
+      id: 12345
+      label: OBJ_logs_destination
+      type: akamai_object_storage
+    id: 12345
+    label: AuditLog-config
+    status: active
+    type: audit_logs
+    updated: '2025-03-20 01:41:09'
+    updated_by: Jane Q. Linode
+    version: 1
+  type: dict
 """
 
 REQUIRED_PRESENT: Set[str] = {"label", "type", "destinations"}

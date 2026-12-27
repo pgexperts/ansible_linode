@@ -66,10 +66,71 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Allocates a new IPv4 Address on your Account. The Linode must be configured to support
+  additional addresses - please Open a support ticket requesting additional addresses
+  before attempting allocation.
+module: ip
+notes: []
+options:
+  address:
+    description:
+    - The IP address to delete.
+    required: false
+    type: str
+  linode_id:
+    description:
+    - The ID of a Linode you have access to that this address will be allocated to.
+    required: false
+    type: int
+  public:
+    description:
+    - Whether to create a public or private IPv4 address.
+    required: false
+    type: bool
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The state of this IP.
+    required: true
+    type: str
+  type:
+    choices:
+    - ipv4
+    description:
+    - The type of address you are requesting. Only IPv4 addresses may be allocated
+      through this operation.
+    required: false
+    type: str
+requirements:
+- python >= 3
+short_description: Allocates a new IPv4 Address on your Account. The Linode must be
+  configured to support additional addresses - please Open a support ticket requesting
+  additional addresses before attempting allocation.
 """
 EXAMPLES = r"""
+- name: Allocate IP to Linode
+  linode.cloud.ip:
+    linode_id: 123
+    public: true
+    type: ipv4
+    state: present
 """
 RETURN = r"""
+{}
 """
 
 

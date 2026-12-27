@@ -68,10 +68,57 @@ module = InfoModule(
 SPECDOC_META = module.spec
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get info about a Linode Object Storage Quota.
+module: object_storage_quota_info
+notes: []
+options:
+  quota_id:
+    description:
+    - The Quota ID of the Object Storage Quota to resolve.
+    required: true
+    type: str
+requirements:
+- python >= 3
+short_description: Get info about a Linode Object Storage Quota.
 """
 EXAMPLES = r"""
+- name: Get info about an Object Storage quota
+  linode.cloud.object_storage_quota_info:
+    quota_id: obj-buckets-us-sea-1.linodeobjects.com
 """
 RETURN = r"""
+object_storage_quota:
+  description: The returned Object Storage Quota.
+  returned: always
+  sample:
+  - description: Maximum number of buckets this customer is allowed to have on this
+      endpoint
+    endpoint_type: E1
+    quota_id: obj-buckets-us-sea-1.linodeobjects.com
+    quota_limit: 1000
+    quota_name: Number of Buckets
+    resource_metric: bucket
+    s3_endpoint: us-sea-1.linodeobjects.com
+  type: dict
+quota_usage:
+  description: The returned Quota Usage.
+  returned: always
+  sample:
+  - quota_limit: 1000
+    usage: 0
+  type: dict
 """
 
 if __name__ == "__main__":

@@ -172,10 +172,167 @@ MUTABLE_FIELDS: Set[str] = {
 }
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Manage Linode Domains.
+module: domain
+notes: []
+options:
+  axfr_ips:
+    description:
+    - The list of IPs that may perform a zone transfer for this Domain.
+    elements: str
+    required: false
+    type: list
+  description:
+    description:
+    - The list of IPs that may perform a zone transfer for this Domain.
+    required: false
+    type: str
+  domain:
+    description:
+    - The domain this Domain represents.
+    required: true
+    type: str
+  expire_sec:
+    description:
+    - The amount of time in seconds that may pass before this Domain is no longer
+      authoritative.
+    required: false
+    type: int
+  master_ips:
+    description:
+    - The IP addresses representing the master DNS for this Domain.
+    elements: str
+    required: false
+    type: list
+  refresh_sec:
+    description:
+    - The amount of time in seconds before this Domain should be refreshed.
+    required: false
+    type: int
+  retry_sec:
+    description:
+    - The interval, in seconds, at which a failed refresh should be retried.
+    required: false
+    type: int
+  soa_email:
+    description:
+    - The Start of Authority email address.
+    required: false
+    type: str
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The desired state of the target.
+    required: true
+    type: str
+  status:
+    description:
+    - Used to control whether this Domain is currently being rendered.
+    required: false
+    type: str
+  tags:
+    description:
+    - An array of tags applied to this object.
+    elements: str
+    required: false
+    type: list
+  ttl_sec:
+    description:
+    - "The amount of time in seconds that this Domain\u2019s records may be cached\
+      \ by resolvers or other domain servers."
+    required: false
+    type: int
+  type:
+    description:
+    - Whether this Domain represents the authoritative source of information for the
+      domain it describes (master), or whether it is a read-only copy of a master
+      (slave).
+    required: false
+    type: str
+requirements:
+- python >= 3
+short_description: Manage Linode Domains.
 """
 EXAMPLES = r"""
+- name: Create a domain
+  linode.cloud.domain:
+    domain: my-domain.com
+    type: master
+    state: present
+- name: Delete a domain
+  linode.cloud.domain:
+    domain: my-domain.com
+    state: absent
 """
 RETURN = r"""
+domain:
+  description: The domain in JSON serialized form.
+  returned: always
+  sample:
+  - axfr_ips: []
+    description: null
+    domain: example.org
+    expire_sec: 300
+    group: null
+    id: 1234
+    master_ips: []
+    refresh_sec: 300
+    retry_sec: 300
+    soa_email: admin@example.org
+    status: active
+    tags:
+    - example tag
+    - another example
+    ttl_sec: 300
+    type: master
+  type: dict
+records:
+  description: The domain record in JSON serialized form.
+  returned: always
+  sample:
+  - - created: '2018-01-01T00:01:01'
+      id: 123456
+      name: test
+      port: 80
+      priority: 50
+      protocol: null
+      service: null
+      tag: null
+      target: 192.0.2.0
+      ttl_sec: 604800
+      type: A
+      updated: '2018-01-01T00:01:01'
+      weight: 50
+  type: list
+zone_file:
+  description: The zone file for the last rendered zone for the specified domain.
+  returned: always
+  sample:
+  - zone_file:
+    - ; example.com [123]
+    - $TTL 864000
+    - '@  IN  SOA  ns1.linode.com. user.example.com. 2021000066 14400 14400 1209600
+      86400'
+    - '@    NS  ns1.linode.com.'
+    - '@    NS  ns2.linode.com.'
+    - '@    NS  ns3.linode.com.'
+    - '@    NS  ns4.linode.com.'
+    - '@    NS  ns5.linode.com.'
+  type: dict
 """
 
 

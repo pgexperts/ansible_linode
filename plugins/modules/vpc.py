@@ -111,10 +111,123 @@ CREATE_FIELDS = {"label", "region", "description", "ipv6", "ipv4"}
 MUTABLE_FIELDS = {"description", "ipv4"}
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Create, read, and update a Linode VPC.
+module: vpc
+notes: []
+options:
+  description:
+    description:
+    - A description describing this VPC.
+    required: false
+    type: str
+  ipv4:
+    description:
+    - A list of IPv4 ranges in CIDR notation.
+    - 'NOTE: IPv4 VPCs may not currently be available to all users.'
+    elements: dict
+    required: false
+    suboptions:
+      range:
+        description:
+        - The IPv4 range assigned to this VPC.
+        required: false
+        type: str
+    type: list
+  ipv6:
+    description:
+    - A list of IPv6 ranges in CIDR notation.
+    - 'NOTE: IPv6 VPCs may not currently be available to all users.'
+    elements: dict
+    required: false
+    suboptions:
+      allocation_class:
+        description:
+        - The labeled IPv6 Inventory that the VPC Prefix should be allocated from.
+        required: false
+        type: str
+      range:
+        description:
+        - The IPv6 range assigned to this VPC.
+        required: false
+        type: str
+    type: list
+  label:
+    description:
+    - This VPC's unique label.
+    required: true
+    type: str
+  region:
+    description:
+    - The region this VPC is located in.
+    required: false
+    type: str
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The state of this token.
+    required: true
+    type: str
+requirements:
+- python >= 3
+short_description: Create, read, and update a Linode VPC.
 """
 EXAMPLES = r"""
+- name: Create a VPC
+  linode.cloud.vpc:
+    label: my-vpc
+    region: us-east
+    description: A description of this VPC.
+    state: present
+- name: Create a VPC with an auto-allocated IPv6 range
+  linode.cloud.vpc:
+    label: my-vpc
+    region: us-east
+    ipv6:
+    - range: auto
+    state: present
+- name: Create a VPC with an IPv4 range
+  linode.cloud.vpc:
+    label: my-vpc
+    region: us-east
+    ipv4:
+    - range: 10.1.0.0/16
+    state: present
+- name: Delete a VPC
+  linode.cloud.vpc:
+    label: my-vpc
+    state: absent
 """
 RETURN = r"""
+vpc:
+  description: The VPC in JSON serialized form.
+  returned: always
+  sample:
+  - created: '2023-08-31T18:35:01'
+    description: A description of this VPC
+    id: 344
+    ipv4:
+    - range: 10.1.0.0/16
+    ipv6:
+    - range: 2001:db8:acad:0::/52
+    label: my-vpc
+    region: us-east
+    subnets: []
+    updated: '2023-08-31T18:35:03'
+  type: dict
 """
 
 

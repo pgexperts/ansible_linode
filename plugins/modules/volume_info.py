@@ -67,10 +67,66 @@ SPECDOC_META = SpecDocMeta(
 linode_volume_valid_filters = ["id", "label"]
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get info about a Linode Volume.
+module: volume_info
+notes: []
+options:
+  id:
+    description:
+    - The ID of the Volume.
+    - Optional if `label` is defined.
+    required: false
+    type: int
+  label:
+    description:
+    - The label of the Volume.
+    - Optional if `id` is defined.
+    required: false
+    type: str
+requirements:
+- python >= 3
+short_description: Get info about a Linode Volume.
 """
 EXAMPLES = r"""
+- name: Get info about a volume by label
+  linode.cloud.volume_info:
+    label: example-volume
+- name: Get info about a volume by id
+  linode.cloud.volume_info:
+    id: 12345
 """
 RETURN = r"""
+volume:
+  description: The volume in JSON serialized form.
+  returned: always
+  sample:
+  - created: '2018-01-01T00:01:01'
+    filesystem_path: /dev/disk/by-id/scsi-0Linode_Volume_my-volume
+    hardware_type: nvme
+    id: 12345
+    label: my-volume
+    linode_id: 12346
+    linode_label: linode123
+    region: us-east
+    size: 30
+    status: active
+    tags:
+    - example tag
+    - another example
+    updated: '2018-01-01T00:01:01'
+  type: dict
 """
 
 

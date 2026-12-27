@@ -333,10 +333,304 @@ CREATE_FIELDS: Set[str] = {
 }
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Manage Linode LKE clusters.
+module: lke_cluster
+notes: []
+options:
+  acl:
+    description:
+    - The ACL configuration for this cluster's control plane.
+    required: false
+    suboptions:
+      addresses:
+        description:
+        - The addresses allowed to access this cluster's control plane.
+        required: false
+        suboptions:
+          ipv4:
+            description:
+            - A list of IPv4 addresses to grant access to this cluster's control plane.
+            elements: str
+            required: false
+            type: list
+          ipv6:
+            description:
+            - A list of IPv6 addresses to grant access to this cluster's control plane.
+            elements: str
+            required: false
+            type: list
+        type: dict
+      enabled:
+        description:
+        - Whether control plane ACLs are enabled for this cluster.
+        required: false
+        type: bool
+    type: dict
+  apl_enabled:
+    default: false
+    description:
+    - 'Whether this cluster should use APL. NOTE: This endpoint is in beta.'
+    required: false
+    type: bool
+  high_availability:
+    description:
+    - 'Defines whether High Availability is enabled for the Control Plane Components
+      of the cluster. '
+    required: false
+    type: bool
+  k8s_version:
+    description:
+    - The desired Kubernetes version for this Kubernetes cluster in the format of
+      <major>.<minor>, and the latest supported patch version will be deployed.
+    - A version upgrade requires that you manually recycle the nodes in your cluster.
+    required: false
+    type: str
+  label:
+    description:
+    - "This Kubernetes cluster\u2019s unique label."
+    required: true
+    type: str
+  node_pools:
+    description:
+    - A list of node pools to configure the cluster with
+    elements: dict
+    required: false
+    suboptions:
+      autoscaler:
+        description:
+        - When enabled, the number of nodes autoscales within the defined minimum
+          and maximum values.
+        required: false
+        suboptions:
+          enabled:
+            description:
+            - Whether autoscaling is enabled for this Node Pool.
+            - 'NOTE: Subsequent playbook runs will override nodes created by the cluster
+              autoscaler.'
+            required: false
+            type: bool
+          max:
+            description:
+            - The maximum number of nodes to autoscale to. Defaults to the value provided
+              by the count field.
+            required: false
+            type: int
+          min:
+            description:
+            - "The minimum number of nodes to autoscale to. Defaults to the Node Pool\u2019\
+              s count."
+            required: false
+            type: int
+        type: dict
+      count:
+        description:
+        - The number of nodes in the Node Pool.
+        required: true
+        type: int
+      disk_encryption:
+        choices:
+        - disabled
+        - enabled
+        description:
+        - Local disk encryption setting for this LKE node pool.
+        - This option can only be set during creation.
+        required: false
+        type: str
+      firewall_id:
+        description:
+        - Firewall ID for the Node Pool.
+        required: false
+        type: int
+      label:
+        description:
+        - A unique label for this Node Pool.
+        required: false
+        type: str
+      labels:
+        description:
+        - Key-value pairs added as labels to nodes in the node pool. Labels help classify
+          your nodes and to easily select subsets of objects.
+        required: false
+        type: dict
+      taints:
+        description:
+        - Kubernetes taints to add to node pool nodes. Taints help control how pods
+          are scheduled onto nodes, specifically allowing them to repel certain pods.
+        required: false
+        suboptions:
+          effect:
+            choices:
+            - NoSchedule
+            - PreferNoSchedule
+            - NoExecute
+            description:
+            - The Kubernetes taint effect.
+            required: true
+            type: str
+          key:
+            description:
+            - The Kubernetes taint key.
+            required: true
+            type: str
+          value:
+            description:
+            - The Kubernetes taint value.
+            required: true
+            type: str
+        type: list
+      type:
+        description:
+        - The Linode Type for all of the nodes in the Node Pool.
+        required: true
+        type: str
+    type: list
+  region:
+    description:
+    - "This Kubernetes cluster\u2019s location."
+    required: false
+    type: str
+  skip_polling:
+    default: false
+    description:
+    - If true, the module will not wait for all nodes in the cluster to be ready.
+    required: false
+    type: bool
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The desired state of the target.
+    required: true
+    type: str
+  tags:
+    description:
+    - An array of tags applied to the Kubernetes cluster.
+    elements: str
+    required: false
+    type: list
+  tier:
+    choices:
+    - standard
+    - enterprise
+    description:
+    - The desired tier of the LKE Cluster.
+    - 'NOTE: LKE Enterprise may not currently be available to all users '
+    - and can only be used with v4beta.
+    required: false
+    type: str
+  wait_timeout:
+    default: 600
+    description:
+    - The period to wait for the cluster to be ready in seconds.
+    required: false
+    type: int
+requirements:
+- python >= 3
+short_description: Manage Linode LKE clusters.
 """
 EXAMPLES = r"""
+- name: Create a Linode LKE cluster
+  linode.cloud.lke_cluster:
+    label: my-cluster
+    region: us-southeast
+    k8s_version: 1.28
+    node_pools:
+    - type: g6-standard-1
+      count: 3
+    - type: g6-standard-2
+      count: 2
+    state: present
+- name: Create a Linode LKE cluster with autoscaler
+  linode.cloud.lke_cluster:
+    label: my-cluster
+    region: us-southeast
+    k8s_version: 1.28
+    node_pools:
+    - type: g6-standard-1
+      count: 2
+      autoscaler:
+        enable: true
+        min: 2
+        max: 5
+    state: present
+- name: Delete a Linode LKE cluster
+  linode.cloud.lke_cluster:
+    label: my-cluster
+    state: absent
 """
 RETURN = r"""
+cluster:
+  description: The LKE cluster in JSON serialized form.
+  returned: always
+  sample:
+  - control_plane:
+      acl:
+        addresses:
+          ipv4:
+          - 0.0.0.0/0
+          ipv6:
+          - 2001:db8:1234:abcd::/64
+        enabled: true
+      high_availability: true
+    created: '2019-09-12T21:25:30Z'
+    id: 1234
+    k8s_version: '1.28'
+    label: lkecluster12345
+    region: us-central
+    tags:
+    - ecomm
+    - blogs
+    updated: '2019-09-13T21:24:16Z'
+  type: dict
+dashboard_url:
+  description: The Cluster Dashboard access URL.
+  returned: always
+  sample:
+  - https://example.dashboard.linodelke.net
+  type: str
+kubeconfig:
+  description: "The Base64-encoded kubeconfig used to access this cluster. \nNOTE:\
+    \ This value may be unavailable if `skip_polling` is true."
+  returned: always
+  sample:
+  - a3ViZWNvbmZpZyBjb250ZW50Cg==
+  type: str
+node_pools:
+  description: A list of node pools in JSON serialized form.
+  returned: always
+  sample:
+  - - autoscaler:
+        enabled: true
+        max: 12
+        min: 3
+      count: 6
+      disk_encryption: enabled
+      disks:
+      - size: 1024
+        type: ext-4
+      id: 456
+      nodes:
+      - id: '123456'
+        instance_id: 123458
+        status: ready
+      tags:
+      - example tag
+      - another example
+      type: g6-standard-4
+  type: list
 """
 
 

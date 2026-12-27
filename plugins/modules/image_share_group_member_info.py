@@ -70,10 +70,59 @@ module = InfoModule(
 SPECDOC_META = module.spec
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get info about a Linode Image Share Group Member.
+module: image_share_group_member_info
+notes: []
+options:
+  label:
+    description:
+    - The label of the Image Share Group Member to resolve.
+    required: false
+    type: str
+  sharegroup_id:
+    description:
+    - The ID of the Image Share Group for this resource.
+    required: true
+    type: int
+  token_uuid:
+    description:
+    - The Token UUID of the Image Share Group Member to resolve.
+    required: false
+    type: str
+requirements:
+- python >= 3
+short_description: Get info about a Linode Image Share Group Member.
 """
 EXAMPLES = r"""
+- name: Get info about an Image Share Group Member by label
+  linode.cloud.image_share_group_member_info:
+    sharegroup_id: 123456
+    label: example-image-share-group-member
 """
 RETURN = r"""
+image_share_group_member:
+  description: The returned Image Share Group Member.
+  returned: always
+  sample:
+  - created: '2025-08-04T10:07:59'
+    expiry: '2025-08-04T10:08:01'
+    label: Engineering - Backend
+    status: active
+    token_uuid: 4591075e-4ba8-43c9-a521-928c3d4a135d
+    updated: '2025-08-04T10:08:00'
+  type: dict
 """
 
 if __name__ == "__main__":

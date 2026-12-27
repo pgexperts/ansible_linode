@@ -39,10 +39,54 @@ module = InfoModule(
 SPECDOC_META = module.spec
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get info about a Linode Account Availability.
+- WARNING! This module makes use of beta endpoints and requires the C(api_version)
+  field be explicitly set to C(v4beta).
+module: account_availability_info
+notes: []
+options:
+  region:
+    description:
+    - The Region of the Account Availability to resolve.
+    required: true
+    type: str
+requirements:
+- python >= 3
+short_description: Get info about a Linode Account Availability. WARNING! This module
+  makes use of beta endpoints and requires the C(api_version) field be explicitly
+  set to C(v4beta).
 """
 EXAMPLES = r"""
+- name: Get info about the current Linode account availability
+  linode.cloud.account_availability_info:
+    api_version: v4beta
+    region: us-east
 """
 RETURN = r"""
+account_availability:
+  description: The returned Account Availability.
+  returned: always
+  sample:
+  - available:
+    - NodeBalancers
+    - Block Storage
+    - Kubernetes
+    region: us-east
+    unavailable:
+    - Linode
+  type: dict
 """
 
 if __name__ == "__main__":

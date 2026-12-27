@@ -70,10 +70,59 @@ module = InfoModule(
 SPECDOC_META = module.spec
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get info about a Linode LKE Version.
+module: lke_version_info
+notes: []
+options:
+  id:
+    description:
+    - The ID of the LKE Version to resolve.
+    required: true
+    type: str
+  tier:
+    choices:
+    - standard
+    - enterprise
+    description:
+    - Specifies the service tier for retrieving LKE version details.
+    - 'NOTE: LKE Enterprise may not currently be available to all users and '
+    - can only be used with v4beta.
+    required: false
+    type: str
+requirements:
+- python >= 3
+short_description: Get info about a Linode LKE Version.
 """
 EXAMPLES = r"""
+- name: Get info about an LKE version by ID
+  linode.cloud.lke_cluster_info:
+    id: '1.31'
+- name: Get info about an LKE version by tier and ID
+  linode.cloud.lke_cluster_info:
+    tier: standard
+    id: '1.31'
 """
 RETURN = r"""
+lke_version:
+  description: The returned LKE Version.
+  returned: always
+  sample:
+  - id: '1.31'
+  - id: '1.31'
+    tier: standard
+  type: dict
 """
 
 if __name__ == "__main__":

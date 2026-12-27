@@ -53,10 +53,97 @@ module = ListModule(
 SPECDOC_META = module.spec
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- List and filter on Object Storage Quotas.
+module: object_storage_quota_list
+notes: []
+options:
+  count:
+    description:
+    - The number of Object Storage Quotas to return.
+    - If undefined, all results will be returned.
+    required: false
+    type: int
+  filters:
+    description:
+    - A list of filters to apply to the resulting Object Storage Quotas.
+    elements: dict
+    required: false
+    suboptions:
+      name:
+        description:
+        - The name of the field to filter on.
+        - Valid filterable fields can be found [here](https://techdocs.akamai.com/linode-api/reference/get-object-storage-quotas).
+        required: true
+        type: str
+      values:
+        description:
+        - A list of values to allow for this field.
+        - Fields will pass this filter if at least one of these values matches.
+        elements: str
+        required: true
+        type: list
+    type: list
+  order:
+    choices:
+    - desc
+    - asc
+    default: asc
+    description:
+    - The order to list Object Storage Quotas in.
+    required: false
+    type: str
+  order_by:
+    description:
+    - The attribute to order Object Storage Quotas by.
+    required: false
+    type: str
+requirements:
+- python >= 3
+short_description: List and filter on Object Storage Quotas.
 """
 EXAMPLES = r"""
+- name: List all of Object Storage Quotas for the current account
+  linode.cloud.object_storage_quotas:
+    filters:
+    - name: s3_endpoint
+      values:
+      - es-mad-1.linodeobjects.com
 """
 RETURN = r"""
+object_storage_quotas:
+  description: The returned Object Storage Quotas.
+  elements: dict
+  returned: always
+  sample:
+  - - description: Maximum number of buckets this customer is allowed to have on this
+        endpoint
+      endpoint_type: E1
+      quota_id: obj-buckets-es-mad-1.linodeobjects.com
+      quota_limit: 1000
+      quota_name: Number of Buckets
+      resource_metric: bucket
+      s3_endpoint: es-mad-1.linodeobjects.com
+    - description: Maximum number of bytes this customer is allowed to have on this
+        endpoint
+      endpoint_type: E1
+      quota_id: obj-bytes-es-mad-1.linodeobjects.com
+      quota_limit: 109951162777600
+      quota_name: Total Capacity
+      resource_metric: byte
+      s3_endpoint: es-mad-1.linodeobjects.com
+  type: list
 """
 
 if __name__ == "__main__":

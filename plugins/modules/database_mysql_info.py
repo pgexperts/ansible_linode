@@ -81,10 +81,89 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get info about a Linode MySQL Managed Database.
+module: database_mysql_info
+notes: []
+options:
+  id:
+    description:
+    - The ID of the MySQL Database.
+    required: false
+    type: str
+  label:
+    description:
+    - The label of the MySQL Database.
+    required: false
+    type: str
+requirements:
+- python >= 3
+short_description: Get info about a Linode MySQL Managed Database.
 """
 EXAMPLES = r"""
+- name: Get info about a Managed MySQL Database by label
+  linode.cloud.database_mysql_info:
+    label: my-db
+- name: Get info about a Managed MySQL Database by ID
+  linode.cloud.database_mysql_info:
+    id: 12345
 """
 RETURN = r"""
+credentials:
+  description: The root username and password for an accessible Managed MySQL Database.
+  returned: always
+  sample:
+  - password: s3cur3P@ssw0rd
+    username: linroot
+  type: dict
+database:
+  description: The database in JSON serialized form.
+  returned: always
+  sample:
+  - allow_list:
+    - 203.0.113.1/32
+    - 192.0.1.0/24
+    cluster_size: 3
+    created: '2022-01-01T00:01:01'
+    encrypted: false
+    engine: mysql
+    hosts:
+      primary: lin-123-456-mysql-mysql-primary.servers.linodedb.net
+      standby: lin-123-456-mysql-primary-private.servers.linodedb.net
+    id: 123
+    label: example-db
+    port: 3306
+    region: us-east
+    replication_type: semi_synch
+    ssl_connection: true
+    status: active
+    type: g6-dedicated-2
+    updated: '2022-01-01T00:01:01'
+    updates:
+      day_of_week: 1
+      duration: 3
+      frequency: weekly
+      hour_of_day: 0
+      week_of_month: null
+    version: 8.0.30
+  type: dict
+ssl_cert:
+  description: The SSL CA certificate for an accessible Managed MySQL Database.
+  returned: always
+  sample:
+  - ca_certificate: LS0tLS1CRUdJ...==
+  type: dict
 """
 
 

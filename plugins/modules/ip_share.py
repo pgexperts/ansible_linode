@@ -65,10 +65,66 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Manage the Linode shared IPs.
+- WARNING! This module makes use of beta endpoints and requires the C(api_version)
+  field be explicitly set to C(v4beta).
+module: ip_share
+notes: []
+options:
+  ips:
+    description:
+    - A list of secondary Linode IPs to share with the primary Linode.
+    required: true
+    type: list
+  linode_id:
+    description:
+    - The ID of the primary Linode that the addresses will be shared with.
+    required: true
+    type: int
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The desired state of the target.
+    required: true
+    type: str
+requirements:
+- python >= 3
+short_description: Manage the Linode shared IPs. WARNING! This module makes use of
+  beta endpoints and requires the C(api_version) field be explicitly set to C(v4beta).
 """
 EXAMPLES = r"""
+- name: Configure the Linode shared IPs.
+  linode.cloud.ip_share:
+    api_version: v4beta
+    linode_id: 12345
+    ips:
+    - 192.0.2.1
+    - '2001:db8:3c4d:15::'
 """
 RETURN = r"""
+ip_share_stats:
+  description: The Linode IP share info in JSON serialized form
+  returned: always
+  sample:
+  - - ips:
+      - 192.0.2.1
+      - '2001:db8:3c4d:15::'
+      linode_id: 12345
+  type: dict
 """
 
 

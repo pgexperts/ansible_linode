@@ -225,10 +225,260 @@ SPECDOC_META = SpecDocMeta(
 MUTABLE_FIELDS = {"restricted"}
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Manage a Linode User.
+module: user
+notes: []
+options:
+  email:
+    description:
+    - The email address for the User.
+    - Linode sends emails to this address for account management communications.
+    - May be used for other communications as configured.
+    required: false
+    type: str
+  grants:
+    description:
+    - Update the grants a user has.
+    required: false
+    suboptions:
+      global:
+        description:
+        - A structure containing the Account-level grants a User has.
+        required: false
+        suboptions:
+          account_access:
+            choices:
+            - read_only
+            - read_write
+            description:
+            - The level of access this User has to Account-level actions, like billing
+              information.
+            - A restricted User will never be able to manage users.
+            required: false
+            type: str
+          add_databases:
+            default: false
+            description:
+            - If true, this User may add Managed Databases.
+            required: false
+            type: bool
+          add_domains:
+            default: false
+            description:
+            - If true, this User may add Domains.
+            required: false
+            type: bool
+          add_firewalls:
+            default: false
+            description:
+            - If true, this User may add Firewalls.
+            required: false
+            type: bool
+          add_images:
+            default: false
+            description:
+            - If true, this User may add Images.
+            required: false
+            type: bool
+          add_linodes:
+            default: false
+            description:
+            - If true, this User may add Linodes.
+            required: false
+            type: bool
+          add_longview:
+            default: false
+            description:
+            - If true, this User may add Longview.
+            required: false
+            type: bool
+          add_nodebalancers:
+            default: false
+            description:
+            - If true, this User may add NodeBalancers.
+            required: false
+            type: bool
+          add_stackscripts:
+            default: false
+            description:
+            - If true, this User may add StackScripts.
+            required: false
+            type: bool
+          add_volumes:
+            default: false
+            description:
+            - If true, this User may add Volumes.
+            required: false
+            type: bool
+          cancel_account:
+            default: false
+            description:
+            - If true, this User may add cancel the entire account.
+            required: false
+            type: bool
+          longview_subscription:
+            default: false
+            description:
+            - "If true, this User may manage the Account\u2019s Longview subscription."
+            required: false
+            type: bool
+        type: dict
+      resources:
+        description:
+        - A list of resource grants to give to the user.
+        elements: dict
+        required: false
+        suboptions:
+          id:
+            description:
+            - The ID of the resource to grant access to.
+            required: true
+            type: int
+          permissions:
+            choices:
+            - read_only
+            - read_write
+            description:
+            - The level of access this User has to this entity. If null, this User
+              has no access.
+            required: true
+            type: str
+          type:
+            choices:
+            - domain
+            - image
+            - linode
+            - longview
+            - nodebalancer
+            - stackscript
+            - volume
+            - database
+            description:
+            - The type of resource to grant access to.
+            required: true
+            type: str
+        type: list
+    type: dict
+  restricted:
+    default: true
+    description:
+    - If true, the User must be granted access to perform actions or access entities
+      on this Account.
+    required: false
+    type: bool
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The state of this user.
+    required: true
+    type: str
+  username:
+    description:
+    - The username of this user.
+    required: true
+    type: str
+requirements:
+- python >= 3
+short_description: Manage a Linode User.
 """
 EXAMPLES = r"""
+- name: Create a basic user
+  linode.cloud.user:
+    username: my-cool-user
+    email: user@linode.com
+    restricted: false
+    state: present
+- name: Create a user that can only access Linodes
+  linode.cloud.user:
+    username: my-cool-user
+    email: user@linode.com
+    grants:
+      global:
+        add_linodes: true
+      resources:
+      - type: linode
+        id: 12345
+        permissions: read_write
+    state: present
+- name: Delete a user
+  linode.cloud.user:
+    username: my-cool-user
+    state: absent
 """
 RETURN = r"""
+grants:
+  description: The grants info in JSON serialized form.
+  returned: always
+  sample:
+  - domain:
+    - id: 123
+      label: example-entity
+      permissions: read_only
+    global:
+      account_access: read_only
+      add_databases: true
+      add_domains: true
+      add_firewalls: true
+      add_images: true
+      add_linodes: true
+      add_longview: true
+      add_nodebalancers: true
+      add_stackscripts: true
+      add_volumes: true
+      cancel_account: false
+      longview_subscription: true
+    image:
+    - id: 123
+      label: example-entity
+      permissions: read_only
+    linode:
+    - id: 123
+      label: example-entity
+      permissions: read_only
+    longview:
+    - id: 123
+      label: example-entity
+      permissions: read_only
+    nodebalancer:
+    - id: 123
+      label: example-entity
+      permissions: read_only
+    stackscript:
+    - id: 123
+      label: example-entity
+      permissions: read_only
+    volume:
+    - id: 123
+      label: example-entity
+      permissions: read_only
+  type: dict
+user:
+  description: The user in JSON serialized form.
+  returned: always
+  sample:
+  - email: example_user@linode.com
+    restricted: true
+    ssh_keys:
+    - home-pc
+    - laptop
+    tfa_enabled: null
+    user_type: default
+    username: example_user
+  type: dict
 """
 
 

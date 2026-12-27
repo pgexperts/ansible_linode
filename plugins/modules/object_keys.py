@@ -100,10 +100,127 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Manage Linode Object Storage Keys.
+module: object_keys
+notes: []
+options:
+  access:
+    description:
+    - A list of access permissions to give the key.
+    elements: dict
+    required: false
+    suboptions:
+      bucket_name:
+        description:
+        - The name of the bucket to set the key's permissions for.
+        required: true
+        type: str
+      cluster:
+        description:
+        - The id of the cluster that the provided bucket exists under.
+        - '**NOTE: This field has been deprecated because it relies on deprecated
+          API endpoints. Going forward, `region` will be the preferred way to designate
+          where Object Storage resources should be created.**'
+        required: false
+        type: str
+      permissions:
+        choices:
+        - read_only
+        - write_only
+        - read_write
+        description:
+        - The permissions to give the key.
+        required: true
+        type: str
+      region:
+        description:
+        - The region of the cluster that the provided bucket exists under.
+        required: false
+        type: str
+    type: list
+  label:
+    description:
+    - The unique label to give this key.
+    required: false
+    type: str
+  regions:
+    description:
+    - A list of regions to scope this key to.
+    elements: str
+    required: false
+    type: list
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The desired state of the target.
+    required: true
+    type: str
+requirements:
+- python >= 3
+short_description: Manage Linode Object Storage Keys.
 """
 EXAMPLES = r"""
+- name: Create an Object Storage key
+  linode.cloud.object_keys:
+    label: my-fullaccess-key
+    state: present
+- name: Create an Object Storage key limited to specific regions
+  linode.cloud.object_keys:
+    label: my-region-limited-key
+    regions:
+    - us-mia
+    - us-ord
+    state: present
+- name: Create an Object Storage key limited to specific buckets
+  linode.cloud.object_keys:
+    label: my-limited-key
+    access:
+    - cluster: us-mia
+      bucket_name: my-bucket
+      permissions: read_write
+    state: present
+- name: Remove an object storage key
+  linode.cloud.object_keys:
+    label: my-key
+    state: absent
 """
 RETURN = r"""
+key:
+  description: The Object Storage key in JSON serialized form.
+  returned: always
+  sample:
+  - access_key: redacted
+    bucket_access:
+    - bucket_name: my-bucket
+      cluster: us-iad-1
+      permissions: read_write
+      region: us-iad
+    id: 12345
+    label: my-key
+    limited: true
+    regions:
+    - id: us-iad
+      s3_endpoint: us-iad-1.linodeobjects.com
+    - id: us-ord
+      s3_endpoint: us-ord-1.linodeobjects.com
+    - id: us-sea
+      s3_endpoint: us-sea-1.linodeobjects.com
+    secret_key: '[REDACTED]'
+  type: dict
 """
 
 

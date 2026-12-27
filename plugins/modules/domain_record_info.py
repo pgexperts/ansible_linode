@@ -93,10 +93,77 @@ module = InfoModule(
 SPECDOC_META = module.spec
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get info about a Linode Domain Records.
+module: domain_record_info
+notes: []
+options:
+  domain:
+    description:
+    - The ID of the Domain for this resource.
+    required: false
+    type: str
+  domain_id:
+    description:
+    - The ID of the Domain ID for this resource.
+    required: false
+    type: int
+  id:
+    description:
+    - The ID of the Domain Records to resolve.
+    required: false
+    type: int
+  name:
+    description:
+    - The name of the Domain Records to resolve.
+    required: false
+    type: str
+requirements:
+- python >= 3
+short_description: Get info about a Linode Domain Records.
 """
 EXAMPLES = r"""
+- name: Get info about domain records by name
+  linode.cloud.domain_record_info:
+    domain: my-domain.com
+    name: my-subdomain
+    type: A
+    target: 0.0.0.0
+- name: Get info about a domain record by id
+  linode.cloud.domain_info:
+    domain: my-domain.com
+    id: 12345
 """
 RETURN = r"""
+record:
+  description: The returned Domain Records.
+  returned: always
+  sample:
+  - created: '2018-01-01T00:01:01'
+    id: 123456
+    name: test
+    port: 80
+    priority: 50
+    protocol: null
+    service: null
+    tag: null
+    target: 192.0.2.0
+    ttl_sec: 604800
+    type: A
+    updated: '2018-01-01T00:01:01'
+    weight: 50
+  type: dict
 """
 
 if __name__ == "__main__":

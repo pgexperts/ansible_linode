@@ -290,10 +290,324 @@ MUTABLE_FIELDS = {
 }
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- 'Manage an alert definition for a specific service type. Akamai refers to these
+  as user alerts. You need read_only access to the scope for the selected serviceType. '
+module: monitor_services_alert_definition
+notes: []
+options:
+  channel_ids:
+    description:
+    - The identifiers for the alert channels to use for the alert. Run the List alert
+      channels operation and store the id for the applicable channels.
+    required: true
+    type: list
+  description:
+    description:
+    - An additional description for the alert definition.
+    required: false
+    type: str
+  entity_ids:
+    description:
+    - The id for each individual entity from a service_type. Get this value by running
+      the list operation for the appropriate entity. For example, if your entity is
+      one of your PostgreSQL databases, run the List PostgreSQL Managed Databases
+      operation and store the id for the appropriate database from the response. You
+      also need read_only access to the scope for the service_type for each of the
+      entity_ids.
+    required: false
+    type: list
+  group_by:
+    description:
+    - Aggregates metric data by dimension so that alert conditions are evaluated independently
+      for each dimension value.
+    elements: str
+    required: false
+    type: list
+  id:
+    description:
+    - The unique identifier assigned to the alert definition. Run the List alert definitions
+      operation and store the id for the applicable alert definition. Required for
+      updating.
+    required: false
+    type: int
+  label:
+    description:
+    - The name of the alert definition. This is used for display purposes in Akamai
+      Cloud Manager.
+    required: true
+    type: str
+  regions:
+    description:
+    - The regions to monitor for this alert definition.
+    elements: str
+    required: false
+    type: list
+  rule_criteria:
+    description:
+    - Details for the rules required to trigger the alert.
+    required: true
+    suboptions:
+      rules:
+        description:
+        - The individual rules that make up the alert definition.
+        elements: dict
+        required: false
+        suboptions:
+          aggregate_function:
+            choices:
+            - avg
+            - sum
+            - min
+            - max
+            description:
+            - The aggregation function applied to the metric.
+            required: false
+            type: str
+          dimension_filters:
+            description:
+            - Individual objects that define dimension filters for the rule.
+            elements: dict
+            required: false
+            suboptions:
+              dimension_label:
+                description:
+                - The name of the dimension to be used in the filter.
+                required: false
+                type: str
+              operator:
+                choices:
+                - eq
+                - neq
+                - startswith
+                - endswith
+                description:
+                - The operator to apply to the dimension filter. Available values
+                  are eq for equal, neq for not equal, startswith, and endswith.
+                required: false
+                type: str
+              value:
+                description:
+                - The value to compare the dimension_label against.
+                required: false
+                type: str
+            type: list
+          metric:
+            description:
+            - The metric to query.
+            required: false
+            type: str
+          operator:
+            choices:
+            - eq
+            - gt
+            - lt
+            - gte
+            - lte
+            description:
+            - The operator to apply to the metric. Available values are eq for equal,
+              gt for greater than, lt for less than, gte for greater than or equal,
+              and lte for less than or equal.
+            required: false
+            type: str
+          threshold:
+            description:
+            - The predefined value or condition that triggers an alert when met or
+              exceeded.
+            required: false
+            type: float
+        type: list
+    type: dict
+  scope:
+    choices:
+    - account
+    - entity
+    - region
+    description:
+    - The alert scope. Supported values include account, entity, and region. Defaults
+      to entity.
+    required: false
+    type: str
+  service_type:
+    description:
+    - The Akamai Cloud Computing service being monitored.
+    required: true
+    type: str
+  severity:
+    choices:
+    - 0
+    - 1
+    - 2
+    - 3
+    description:
+    - The severity of the alert. Supported values include 3 for info, 2 for low, 1
+      for medium, and 0 for severe.
+    required: true
+    type: int
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The desired state of the target.
+    required: true
+    type: str
+  status:
+    choices:
+    - enabled
+    - disabled
+    description:
+    - The current status of the alert.
+    required: false
+    type: str
+  trigger_conditions:
+    description:
+    - The conditions that need to be met to send a notification for the alert.
+    required: true
+    suboptions:
+      criteria_condition:
+        choices:
+        - ALL
+        description:
+        - Signifies the logical operation applied when multiple metrics are set for
+          an alert definition. For example, if you wanted to apply both cpu_usage
+          > 90 and memory_usage > 80, ALL is the criteria_condition. Currently, only
+          ALL is supported.
+        required: false
+        type: str
+      evaluation_period_seconds:
+        description:
+        - The time period over which data is collected before evaluating whether the
+          alert definition's threshold has been met or exceeded.
+        required: false
+        type: int
+      polling_interval_seconds:
+        description:
+        - The frequency at which the metric is checked for a change in state. For
+          example, with cpu_usage set as your metric and this set to 300, your cpu_usage
+          is checked every 5 minutes for some change in its state.
+        required: false
+        type: int
+      trigger_occurrences:
+        description:
+        - The minimum number of consecutive polling_interval_seconds periods that
+          the threshold needs to be breached to trigger the alert.
+        required: false
+        type: int
+    type: dict
+  wait:
+    default: false
+    description:
+    - Wait for the alert definition ready (not in progress).
+    required: false
+    type: bool
+  wait_timeout:
+    default: 600
+    description:
+    - The amount of time, in seconds, to wait for the alert definition.
+    required: false
+    type: int
+requirements:
+- python >= 3
+short_description: 'Manage an alert definition for a specific service type. Akamai
+  refers to these as user alerts. You need read_only access to the scope for the selected
+  serviceType. '
 """
 EXAMPLES = r"""
+- name: Create an alert definition for a service type (dbaas)
+  linode.cloud.monitor_services_alert_definition:
+    service_type: dbaas
+    description: An alert definition for ansible test.
+    label: ansible-test
+    severity: 1
+    rule_criteria:
+      rules:
+      - aggregate_function: avg
+        dimension_filters:
+        - dimension_label: node_type
+          label: Node Type
+          operator: eq
+          value: primary
+        label: Memory Usage
+        metric: memory_usage
+        operator: gt
+        threshold: 90
+        unit: percent
+    trigger_conditions:
+      criteria_condition: ALL
+      evaluation_period_seconds: 300
+      polling_interval_seconds: 300
+      trigger_occurrences: 1
+    group_by:
+    - entity_id
+    channel_ids: '{{ alert_channels }}'
+    state: present
+- name: Delete alert definition
+  linode.cloud.monitor_services_alert_definition:
+    service_type: dbaas
+    id: 123
+    state: absent
+  register: delete
 """
 RETURN = r"""
+alert_definition:
+  description: The alert definition in JSON serialized form.
+  returned: always
+  sample:
+  - alert_channels:
+    - id: 10000
+      label: Read-Write Channel
+      type: email
+      url: /monitor/alert-channels/10000
+    class: alert
+    created: '2024-01-01T00:00:00'
+    description: A test alert for dbaas service
+    entities:
+      count: 1
+      has_more_resources: false
+      url: /monitor/services/dbaas/alert-definitions/12345/entities
+    group_by:
+    - entity_id
+    id: 12345
+    label: Test Alert for DBAAS
+    regions: []
+    rule_criteria:
+      rules:
+      - aggregate_function: avg
+        dimension_filters:
+        - dimension_label: node_type
+          label: Node Type
+          operator: eq
+          value: primary
+        label: High CPU Usage
+        metric: cpu_usage
+        operator: gt
+        threshold: 90
+        unit: percent
+    scope: entity
+    service_type: dbaas
+    severity: 1
+    status: active
+    trigger_conditions:
+      criteria_condition: ALL
+      evaluation_period_seconds: 300
+      polling_interval_seconds: 60
+      trigger_occurrences: 3
+    type: user
+    updated: '2024-01-01T00:00:00'
+    updated_by: tester
+  type: dict
 """
 
 

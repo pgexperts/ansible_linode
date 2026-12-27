@@ -50,10 +50,54 @@ module = InfoModule(
 SPECDOC_META = module.spec
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get info about a Linode VLAN.
+module: vlan_info
+notes: []
+options:
+  id:
+    description:
+    - The ID of the VLAN to resolve.
+    required: false
+    type: int
+  label:
+    description:
+    - The label of the VLAN to resolve.
+    required: false
+    type: str
+requirements:
+- python >= 3
+short_description: Get info about a Linode VLAN.
 """
 EXAMPLES = r"""
+- name: Get info about a VLAN by label
+  linode.cloud.vlan_info:
+    api_version: v4beta
+    label: example-vlan
 """
 RETURN = r"""
+vlan:
+  description: The returned VLAN.
+  returned: always
+  sample:
+  - created: '2020-01-01T00:01:01'
+    label: vlan-example
+    linodes:
+    - 111
+    - 222
+    region: ap-west
+  type: dict
 """
 
 if __name__ == "__main__":

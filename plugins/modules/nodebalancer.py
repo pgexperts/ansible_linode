@@ -358,10 +358,330 @@ MUTABLE_CONFIG_FIELDS: set[str] = {
 }
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Manage a Linode NodeBalancer.
+- 'NOTE: UDP NodeBalancer may not currently be available to all users.'
+module: nodebalancer
+notes: []
+options:
+  client_conn_throttle:
+    description:
+    - Throttle connections per second.
+    - Set to 0 (zero) to disable throttling.
+    required: false
+    type: int
+  client_udp_sess_throttle:
+    description:
+    - Throttle UDP sessions per second (0-20).
+    - Set to 0 (zero) to disable throttling.
+    required: false
+    type: int
+  configs:
+    description:
+    - A list of configs to apply to the NodeBalancer.
+    elements: dict
+    required: false
+    suboptions:
+      algorithm:
+        choices:
+        - roundrobin
+        - leastconn
+        - source
+        - ring_hash
+        description:
+        - What algorithm this NodeBalancer should use for routing traffic to backends.
+        required: false
+        type: str
+      check:
+        choices:
+        - none
+        - connection
+        - http
+        - http_body
+        description:
+        - The type of check to perform against backends to ensure they are serving
+          requests.
+        required: false
+        type: str
+      check_attempts:
+        description:
+        - How many times to attempt a check before considering a backend to be down.
+        required: false
+        type: int
+      check_body:
+        default: ''
+        description:
+        - This value must be present in the response body of the check in order for
+          it to pass.
+        - If this value is not present in the response body of a check request, the
+          backend is considered to be down.
+        required: false
+        type: str
+      check_interval:
+        description:
+        - How often, in seconds, to check that backends are up and serving requests.
+        required: false
+        type: int
+      check_passive:
+        description:
+        - If true, any response from this backend with a 5xx status code will be enough
+          for it to be considered unhealthy and taken out of rotation.
+        required: false
+        type: bool
+      check_path:
+        description:
+        - The URL path to check on each backend. If the backend does not respond to
+          this request it is considered to be down.
+        required: false
+        type: str
+      check_timeout:
+        description:
+        - How long, in seconds, to wait for a check attempt before considering it
+          failed.
+        required: false
+        type: int
+      cipher_suite:
+        choices:
+        - recommended
+        - legacy
+        - none
+        description:
+        - What ciphers to use for SSL connections served by this NodeBalancer.
+        required: false
+        type: str
+      nodes:
+        description:
+        - A list of nodes to apply to this config. These can alternatively be configured
+          through the nodebalancer_node module.
+        elements: dict
+        required: false
+        suboptions:
+          address:
+            description:
+            - The private IP Address where this backend can be reached.
+            - This must be a private IP address.
+            required: true
+            type: str
+          label:
+            description:
+            - The label for this node.
+            required: true
+            type: str
+          mode:
+            choices:
+            - accept
+            - reject
+            - drain
+            - backup
+            description:
+            - The mode this NodeBalancer should use when sending traffic to this backend.
+            required: false
+            type: str
+          weight:
+            description:
+            - Nodes with a higher weight will receive more traffic.
+            required: false
+            type: int
+        type: list
+      port:
+        description:
+        - The port this Config is for.
+        required: false
+        type: int
+      protocol:
+        choices:
+        - http
+        - https
+        - tcp
+        - udp
+        description:
+        - The protocol this port is configured to serve.
+        required: false
+        type: str
+      proxy_protocol:
+        choices:
+        - none
+        - v1
+        - v2
+        description:
+        - ProxyProtocol is a TCP extension that sends initial TCP connection information
+          such as source/destination IPs and ports to backend devices.
+        required: false
+        type: str
+      recreate:
+        default: false
+        description:
+        - If true, the config will be forcibly recreated on every run. This is useful
+          for updates to redacted fields (`ssl_cert`, `ssl_key`)
+        required: false
+        type: bool
+      ssl_cert:
+        description:
+        - "The PEM-formatted public SSL certificate (or the combined PEM-formatted\
+          \ SSL certificate and Certificate Authority chain) that should be served\
+          \ on this NodeBalancerConfig\u2019s port."
+        required: false
+        type: str
+      ssl_key:
+        description:
+        - The PEM-formatted private key for the SSL certificate set in the ssl_cert
+          field.
+        required: false
+        type: str
+      stickiness:
+        choices:
+        - none
+        - table
+        - http_cookie
+        - session
+        - source_ip
+        description:
+        - Controls how session stickiness is handled on this port.
+        required: false
+        type: str
+      udp_check_port:
+        description:
+        - Specifies the port on the backend node used for active health checks, which
+          may differ from the port serving traffic.
+        required: false
+        type: int
+    type: list
+  firewall_id:
+    description:
+    - The ID of the Firewall to assign this NodeBalancer to.
+    required: false
+    type: int
+  label:
+    description:
+    - The unique label to give this NodeBalancer.
+    required: true
+    type: str
+  region:
+    description:
+    - The ID of the Region to create this NodeBalancer in.
+    required: false
+    type: str
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The desired state of the target.
+    required: true
+    type: str
+  tags:
+    description:
+    - Tags to assign to this NodeBalancer.
+    elements: str
+    required: false
+    type: list
+requirements:
+- python >= 3
+short_description: 'Manage a Linode NodeBalancer. NOTE: UDP NodeBalancer may not currently
+  be available to all users.'
 """
 EXAMPLES = r"""
+- name: Create a Linode NodeBalancer
+  linode.cloud.nodebalancer:
+    label: my-loadbalancer
+    region: us-east
+    tags:
+    - prod-env
+    state: present
+    configs:
+    - port: 80
+      protocol: http
+      algorithm: roundrobin
+      nodes:
+      - label: node1
+        address: 0.0.0.0:80
+- name: Delete the NodeBalancer
+  linode.cloud.nodebalancer:
+    label: my-loadbalancer
+    region: us-east
+    state: absent
 """
 RETURN = r"""
+configs:
+  description: A list of configs applied to the NodeBalancer.
+  returned: always
+  sample:
+  - - algorithm: roundrobin
+      check: http_body
+      check_attempts: 3
+      check_body: it works
+      check_interval: 90
+      check_passive: true
+      check_path: /test
+      check_timeout: 10
+      cipher_suite: recommended
+      id: 4567
+      nodebalancer_id: 12345
+      nodes_status:
+        down: 0
+        up: 4
+      port: 80
+      protocol: http
+      proxy_protocol: none
+      ssl_cert: null
+      ssl_commonname: null
+      ssl_fingerprint: null
+      ssl_key: null
+      stickiness: http_cookie
+  type: list
+firewalls:
+  description: A list IDs for firewalls attached to this NodeBalancer.
+  elements: int
+  returned: always
+  sample:
+  - - 1234
+    - 5678
+  type: list
+node_balancer:
+  description: The NodeBalancer in JSON serialized form.
+  returned: always
+  sample:
+  - client_conn_throttle: 0
+    created: '2018-01-01T00:01:01'
+    hostname: 192.0.2.1.ip.linodeusercontent.com
+    id: 12345
+    ipv4: 12.34.56.78
+    ipv6: null
+    label: balancer12345
+    region: us-east
+    tags:
+    - example tag
+    - another example
+    transfer:
+      in: 28.91200828552246
+      out: 3.5487728118896484
+      total: 32.46078109741211
+    updated: '2018-03-01T00:01:01'
+  type: dict
+nodes:
+  description: A list of configs applied to the NodeBalancer.
+  returned: always
+  sample:
+  - - address: 192.168.210.120:80
+      config_id: 4567
+      id: 54321
+      label: node54321
+      mode: accept
+      nodebalancer_id: 12345
+      status: UP
+      weight: 50
+  type: list
 """
 
 

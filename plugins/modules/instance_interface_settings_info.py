@@ -60,10 +60,59 @@ module = InfoModule(
 SPECDOC_META = module.spec
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get the interface settings for a Linode instance.
+module: instance_interface_settings_info
+notes: []
+options:
+  linode_id:
+    description:
+    - The ID of the instance to retrieve the interface settings for.
+    required: false
+    type: int
+  linode_label:
+    description:
+    - The label of the instance to retrieve the interface settings for.
+    required: false
+    type: str
+requirements:
+- python >= 3
+short_description: Get the interface settings for a Linode instance.
 """
 EXAMPLES = r"""
+- name: Get the interface settings for an instance by label
+  linode.cloud.instance_interface_settings_info:
+    label: my-instance
+- name: Get the interface settings for an instance by ID
+  linode.cloud.instance_interface_settings_info:
+    id: 12345
 """
 RETURN = r"""
+settings:
+  description: The returned settings.
+  returned: always
+  sample:
+  - default_route:
+      ipv4_eligible_interface_ids:
+      - 123
+      - 456
+      ipv4_interface_id: 456
+      ipv6_eligible_interface_ids:
+      - 123
+      ipv6_interface_id: 123
+    network_helper: true
+  type: dict
 """
 
 if __name__ == "__main__":
