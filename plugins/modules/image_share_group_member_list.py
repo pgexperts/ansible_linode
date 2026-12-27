@@ -31,10 +31,89 @@ module = ListModule(
 SPECDOC_META = module.spec
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- List and filter on Image Share Group Members.
+module: image_share_group_member_list
+notes: []
+options:
+  count:
+    description:
+    - The number of Image Share Group Members to return.
+    - If undefined, all results will be returned.
+    required: false
+    type: int
+  filters:
+    description:
+    - A list of filters to apply to the resulting Image Share Group Members.
+    elements: dict
+    required: false
+    suboptions:
+      name:
+        description:
+        - The name of the field to filter on.
+        - Valid filterable fields can be found [here](https://techdocs.akamai.com/linode-api/reference/get-sharegroup-members).
+        required: true
+        type: str
+      values:
+        description:
+        - A list of values to allow for this field.
+        - Fields will pass this filter if at least one of these values matches.
+        elements: str
+        required: true
+        type: list
+    type: list
+  order:
+    choices:
+    - desc
+    - asc
+    default: asc
+    description:
+    - The order to list Image Share Group Members in.
+    required: false
+    type: str
+  order_by:
+    description:
+    - The attribute to order Image Share Group Members by.
+    required: false
+    type: str
+  sharegroup_id:
+    description:
+    - The parent Image Share Group for the Image Share Group Members.
+    required: true
+    type: int
+requirements:
+- python >= 3
+short_description: List and filter on Image Share Group Members.
 """
 EXAMPLES = r"""
+- name: List all of the Image Share Group Members for the specified Share Group
+  linode.cloud.image_share_group_member_list:
+    sharegroup_id: 123
 """
 RETURN = r"""
+image_share_group_members:
+  description: The returned Image Share Group Members.
+  elements: dict
+  returned: always
+  sample:
+  - - created: '2025-08-04T10:07:59'
+      expiry: '2025-08-04T10:08:01'
+      label: member-label
+      status: active
+      token_uuid: 4591075e-4ba8-43c9-a521-928c3d4a135d
+      updated: '2025-08-04T10:08:00'
+  type: list
 """
 
 if __name__ == "__main__":

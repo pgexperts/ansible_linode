@@ -96,10 +96,103 @@ SPECDOC_META = SpecDocMeta(
 MUTABLE_FIELDS = {"description"}
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Manage an Image Share Group.
+module: image_share_group
+notes: []
+options:
+  description:
+    description:
+    - A description of this Image Share Group.
+    required: false
+    type: str
+  images:
+    description:
+    - A list of images to include in this Image Share Group.
+    elements: dict
+    required: false
+    suboptions:
+      description:
+        description:
+        - A description to assign to the Image within the context of an Image Share
+          Group.
+        required: false
+        type: str
+      id:
+        description:
+        - The id of the Private Image to include in an Image Share Group.
+        required: true
+        type: str
+      label:
+        description:
+        - A label to assign to the Image within the context of an Image Share Group.
+        required: false
+        type: str
+    type: list
+  label:
+    description:
+    - This Image Share Group's unique label.
+    required: true
+    type: str
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The desired state of the target.
+    required: true
+    type: str
+requirements:
+- python >= 3
+short_description: Manage an Image Share Group.
 """
 EXAMPLES = r"""
+- name: Create a basic image share group
+  linode.cloud.image_share_group:
+    label: my-sharegroup
+    description: My image share group.
+    state: present
+- name: Create a basic image share group with an image
+  linode.cloud.image_share_group:
+    label: my-sharegroup
+    description: My image share group.
+    images:
+    - id: private/123
+      label: My shared image
+      description: An image shared in the group.
+    state: present
+- name: Delete an image share group
+  linode.cloud.image_share_group:
+    label: my-sharegroup
+    state: absent
 """
 RETURN = r"""
+image_share_group:
+  description: The Image Share Group in JSON serialized form.
+  returned: always
+  sample:
+  - created: '2025-04-14T22:44:02'
+    description: My image share group.
+    expiry: null
+    id: 1
+    images_count: 0
+    is_suspended: false
+    label: my-sharegroup
+    members_count: 0
+    updated: null
+    uuid: 1533863e-16a4-47b5-b829-ac0f35c13278
+  type: dict
 """
 
 

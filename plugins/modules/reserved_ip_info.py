@@ -59,10 +59,61 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get info about a Linode Reserved IP address.
+- 'NOTE: Reserved IP feature may not currently be available to all users.'
+module: reserved_ip_info
+notes: []
+options:
+  address:
+    description:
+    - The reserved IP address to retrieve information about.
+    required: true
+    type: str
+requirements:
+- python >= 3
+short_description: 'Get info about a Linode Reserved IP address. NOTE: Reserved IP
+  feature may not currently be available to all users.'
 """
 EXAMPLES = r"""
+- name: Get info about a reserved IP address
+  linode.cloud.reserved_ip_info:
+    address: 192.0.2.141
+  register: ip_info
 """
 RETURN = r"""
+reserved_ip:
+  description: The reserved IP address in JSON serialized form.
+  returned: always
+  sample:
+  - address: 192.0.2.141
+    assigned_entity: null
+    gateway: 192.0.2.1
+    interface_id: null
+    linode_id: null
+    prefix: 24
+    public: true
+    rdns: ''
+    region: us-east
+    reserved: true
+    subnet_mask: 255.255.255.0
+    tags:
+    - lb
+    - prod
+    type: ipv4
+    vpc_nat_1_1: null
+  type: dict
 """
 
 

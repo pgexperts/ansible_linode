@@ -72,10 +72,74 @@ module = InfoModule(
 SPECDOC_META = module.spec
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get info about a Linode VPC Subnet.
+module: vpc_subnet_info
+notes: []
+options:
+  id:
+    description:
+    - The ID of the VPC Subnet to resolve.
+    required: false
+    type: int
+  label:
+    description:
+    - The label of the VPC Subnet to resolve.
+    required: false
+    type: str
+  vpc_id:
+    description:
+    - The ID of the VPC for this resource.
+    required: true
+    type: int
+requirements:
+- python >= 3
+short_description: Get info about a Linode VPC Subnet.
 """
 EXAMPLES = r"""
+- name: Get info about a VPC Subnet by label
+  linode.cloud.vpc_subnet_info:
+    vpc_id: 12345
+    label: my-subnet
+- name: Get info about a VPC Subnet by ID
+  linode.cloud.vpc_subnet_info:
+    vpc_id: 12345
+    id: 123
 """
 RETURN = r"""
+subnet:
+  description: The returned VPC Subnet.
+  returned: always
+  sample:
+  - created: '2023-08-31T18:53:04'
+    databases:
+    - id: 1234567
+      ipv4_range: 10.0.0.16/28
+      ipv6_range: 2001:db8:1234:1::/64
+    id: 271
+    ipv4: 10.0.0.0/24
+    ipv6:
+    - range: 2001:db8:acad:300::/56
+    label: test-subnet
+    linodes:
+    - id: 1234567
+      interfaces:
+      - active: true
+        config_id: 123456
+        id: 123456
+    updated: '2023-08-31T18:53:04'
+  type: dict
 """
 
 if __name__ == "__main__":

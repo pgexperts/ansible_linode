@@ -87,10 +87,80 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Create, read, and update the interface settings for a Linode instance.
+module: instance_interface_settings
+notes: []
+options:
+  default_route:
+    description:
+    - Interfaces used for the IPv4 default_route and IPv6 default_route when multiple
+      interfaces are eligible for the role.
+    required: false
+    suboptions:
+      ipv4_interface_id:
+        description:
+        - The VPC or public interface ID assigned as the IPv4 default_route.
+        required: false
+        type: int
+      ipv6_interface_id:
+        description:
+        - The VPC or public interface ID assigned as the IPv6 default_route.
+        required: false
+        type: int
+    type: dict
+  linode_id:
+    description:
+    - The ID of the instance to configure the interface settngs for.
+    required: true
+    type: int
+  network_helper:
+    description:
+    - Enables the Network Helper feature.
+    - The default value is determined by the network_helper setting in the account
+      settings.
+    - Power off the Linode before disabling or enabling Network Helper.
+    required: false
+    type: bool
+requirements:
+- python >= 3
+short_description: Create, read, and update the interface settings for a Linode instance.
 """
 EXAMPLES = r"""
+- name: Configure the interface settings of a Linode Instance
+  linode.cloud.instance_interface_settings:
+    linode_id: 123
+    network_helper: true
+    default_route:
+      ipv4_interface_id: 123
+      ipv6_interface_id: 456
 """
 RETURN = r"""
+settings:
+  description: The Linode interface settings in JSON serialized form.
+  returned: always
+  sample:
+  - default_route:
+      ipv4_eligible_interface_ids:
+      - 123
+      - 456
+      ipv4_interface_id: 456
+      ipv6_eligible_interface_ids:
+      - 123
+      ipv6_interface_id: 123
+    network_helper: true
+  type: dict
 """
 
 

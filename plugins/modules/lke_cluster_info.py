@@ -93,10 +93,106 @@ SPECDOC_META = SpecDocMeta(
 VALID_FILTERS = ["id", "label"]
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get info about a Linode LKE cluster.
+module: lke_cluster_info
+notes: []
+options:
+  id:
+    description:
+    - The ID of the LKE cluster.
+    - Optional if `label` is defined.
+    required: false
+    type: int
+  label:
+    description:
+    - The label of the LKE cluster.
+    - Optional if `id` is defined.
+    required: false
+    type: str
+requirements:
+- python >= 3
+short_description: Get info about a Linode LKE cluster.
 """
 EXAMPLES = r"""
+- name: Get info about an LKE cluster by label
+  linode.cloud.lke_cluster_info:
+    label: my-cluster
+- name: Get info about an LKE cluster by ID
+  linode.cloud.lke_cluster_info:
+    id: 12345
 """
 RETURN = r"""
+cluster:
+  description: The LKE cluster in JSON serialized form.
+  returned: always
+  sample:
+  - control_plane:
+      acl:
+        addresses:
+          ipv4:
+          - 0.0.0.0/0
+          ipv6:
+          - 2001:db8:1234:abcd::/64
+        enabled: true
+      high_availability: true
+    created: '2019-09-12T21:25:30Z'
+    id: 1234
+    k8s_version: '1.28'
+    label: lkecluster12345
+    region: us-central
+    tags:
+    - ecomm
+    - blogs
+    updated: '2019-09-13T21:24:16Z'
+  type: dict
+dashboard_url:
+  description: The Cluster Dashboard access URL.
+  returned: always
+  sample:
+  - https://example.dashboard.linodelke.net
+  type: str
+kubeconfig:
+  description: "The Base64-encoded kubeconfig used to access this cluster. \nNOTE:\
+    \ This value may be unavailable if the cluster is not fully provisioned."
+  returned: always
+  sample:
+  - a3ViZWNvbmZpZyBjb250ZW50Cg==
+  type: str
+node_pools:
+  description: A list of node pools in JSON serialized form.
+  returned: always
+  sample:
+  - - autoscaler:
+        enabled: true
+        max: 12
+        min: 3
+      count: 6
+      disk_encryption: enabled
+      disks:
+      - size: 1024
+        type: ext-4
+      id: 456
+      nodes:
+      - id: '123456'
+        instance_id: 123458
+        status: ready
+      tags:
+      - example tag
+      - another example
+      type: g6-standard-4
+  type: list
 """
 
 

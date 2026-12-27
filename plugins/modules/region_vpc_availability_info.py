@@ -38,10 +38,46 @@ module = InfoModule(
 SPECDOC_META = module.spec
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get info about a Linode Region VPC Availability.
+module: region_vpc_availability_info
+notes: []
+options:
+  region:
+    description:
+    - The Region of the Region VPC Availability to resolve.
+    required: true
+    type: str
+requirements:
+- python >= 3
+short_description: Get info about a Linode Region VPC Availability.
 """
 EXAMPLES = r"""
+- name: Get info about VPC availability for a region
+  linode.cloud.region_vpc_availability_info:
+    region: us-east
 """
 RETURN = r"""
+vpc_availability:
+  description: The returned Region VPC Availability.
+  returned: always
+  sample:
+  - available: true
+    available_ipv6_prefix_lengths:
+    - 52
+    region: us-east
+  type: dict
 """
 
 if __name__ == "__main__":

@@ -50,10 +50,48 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get info about a Linode IPv6 range.
+module: ipv6_range_info
+notes: []
+options:
+  range:
+    description:
+    - The IPv6 range to access.
+    required: false
+    type: str
+requirements:
+- python >= 3
+short_description: Get info about a Linode IPv6 range.
 """
 EXAMPLES = r"""
+- name: Get info about an IPv6 range
+  linode.cloud.ipv6_range_info:
+    range: '2600:3c01::'
 """
 RETURN = r"""
+range:
+  description: The IPv6 range in JSON serialized form.
+  returned: always
+  sample:
+  - is_bgp: false
+    linodes:
+    - 123
+    prefix: 64
+    range: '2600:3c01::'
+    region: us-east
+  type: dict
 """
 
 

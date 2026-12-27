@@ -191,10 +191,273 @@ SPECDOC_META = SpecDocMeta(
 MUTABLE_FIELDS: List[str] = ["status", "tags"]
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Manage Linode Firewalls.
+module: firewall
+notes: []
+options:
+  devices:
+    description:
+    - The devices that are attached to this Firewall.
+    elements: dict
+    required: false
+    suboptions:
+      id:
+        description:
+        - The unique ID of the device to attach to this Firewall.
+        required: true
+        type: int
+      type:
+        default: linode
+        description:
+        - The type of device to be attached to this Firewall.
+        required: false
+        type: str
+    type: list
+  label:
+    description:
+    - The unique label to give this Firewall.
+    required: false
+    type: str
+  rules:
+    description:
+    - The inbound and outbound access rules to apply to this Firewall.
+    required: false
+    suboptions:
+      inbound:
+        description:
+        - A list of rules for inbound traffic.
+        elements: dict
+        required: false
+        suboptions:
+          action:
+            choices: &id001
+            - ACCEPT
+            - DROP
+            description: &id002
+            - Controls whether traffic is accepted or dropped by this rule.
+            required: true
+            type: str
+          addresses:
+            description: &id003
+            - Allowed IPv4 or IPv6 addresses.
+            required: false
+            suboptions:
+              ipv4:
+                description: &id004
+                - A list of IPv4 addresses or networks.
+                - Must be in IP/mask format.
+                elements: str
+                required: false
+                type: list
+              ipv6:
+                description: &id005
+                - A list of IPv6 addresses or networks.
+                - Must be in IP/mask format.
+                elements: str
+                required: false
+                type: list
+            type: dict
+          description:
+            description: &id006
+            - A description for this rule.
+            required: false
+            type: str
+          label:
+            description: &id007
+            - The label of this rule.
+            required: true
+            type: str
+          ports:
+            description: &id008
+            - A string representing the port or ports on which traffic will be allowed.
+            - See https://techdocs.akamai.com/linode-api/reference/post-firewalls
+            required: false
+            type: str
+          protocol:
+            description: &id009
+            - The type of network traffic to allow.
+            required: false
+            type: str
+        type: list
+      inbound_policy:
+        description:
+        - The default behavior for inbound traffic.
+        required: false
+        type: str
+      outbound:
+        description:
+        - A list of rules for outbound traffic.
+        elements: dict
+        required: false
+        suboptions:
+          action:
+            choices: *id001
+            description: *id002
+            required: true
+            type: str
+          addresses:
+            description: *id003
+            required: false
+            suboptions:
+              ipv4:
+                description: *id004
+                elements: str
+                required: false
+                type: list
+              ipv6:
+                description: *id005
+                elements: str
+                required: false
+                type: list
+            type: dict
+          description:
+            description: *id006
+            required: false
+            type: str
+          label:
+            description: *id007
+            required: true
+            type: str
+          ports:
+            description: *id008
+            required: false
+            type: str
+          protocol:
+            description: *id009
+            required: false
+            type: str
+        type: list
+      outbound_policy:
+        description:
+        - The default behavior for outbound traffic.
+        required: false
+        type: str
+    type: dict
+  state:
+    choices:
+    - present
+    - absent
+    - update
+    description:
+    - The desired state of the target.
+    required: true
+    type: str
+  status:
+    description:
+    - The status of this Firewall.
+    required: false
+    type: str
+  tags:
+    description:
+    - A list of tags to apply to this Firewall.
+    required: false
+    type: list
+requirements:
+- python >= 3
+short_description: Manage Linode Firewalls.
 """
 EXAMPLES = r"""
+- name: Create a Linode Firewall
+  linode.cloud.firewall:
+    label: my-firewall
+    devices:
+    - id: 123
+      type: linode
+    rules:
+      inbound_policy: DROP
+      inbound:
+      - label: allow-http-in
+        addresses:
+          ipv4:
+          - 0.0.0.0/0
+          ipv6:
+          - ff00::/8
+        description: Allow inbound HTTP and HTTPS connections.
+        ports: 80,443
+        protocol: TCP
+        action: ACCEPT
+      outbound_policy: DROP
+      outbound:
+      - label: allow-http-out
+        addresses:
+          ipv4:
+          - 0.0.0.0/0
+          ipv6:
+          - ff00::/8
+        description: Allow outbound HTTP and HTTPS connections.
+        ports: 80,443
+        protocol: TCP
+        action: ACCEPT
+    state: present
+- name: Delete a Linode Firewall
+  linode.cloud.firewall:
+    label: my-firewall
+    state: absent
 """
 RETURN = r"""
+devices:
+  description: A list of Firewall devices JSON serialized form.
+  returned: always
+  sample:
+  - - created: '2018-01-01T00:01:01'
+      entity:
+        id: 123
+        label: my-linode
+        type: linode
+        url: /v4/linode/instances/123
+      id: 123
+      updated: '2018-01-02T00:01:01'
+  type: list
+firewall:
+  description: The Firewall description in JSON serialized form.
+  returned: always
+  sample:
+  - created: '2018-01-01T00:01:01'
+    id: 123
+    label: firewall123
+    rules:
+      inbound:
+      - action: ACCEPT
+        addresses:
+          ipv4:
+          - 192.0.2.0/24
+          ipv6:
+          - 2001:DB8::/32
+        description: An example firewall rule description.
+        label: firewallrule123
+        ports: 22-24, 80, 443
+        protocol: TCP
+      inbound_policy: DROP
+      outbound:
+      - action: ACCEPT
+        addresses:
+          ipv4:
+          - 192.0.2.0/24
+          ipv6:
+          - 2001:DB8::/32
+        description: An example firewall rule description.
+        label: firewallrule123
+        ports: 22-24, 80, 443
+        protocol: TCP
+      outbound_policy: DROP
+    status: enabled
+    tags:
+    - example tag
+    - another example
+    updated: '2018-01-02T00:01:01'
+  type: dict
 """
 
 

@@ -20,10 +20,117 @@ module = ListModule(
 SPECDOC_META = module.spec
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- List and filter on Images.
+module: image_list
+notes: []
+options:
+  count:
+    description:
+    - The number of Images to return.
+    - If undefined, all results will be returned.
+    required: false
+    type: int
+  filters:
+    description:
+    - A list of filters to apply to the resulting Images.
+    elements: dict
+    required: false
+    suboptions:
+      name:
+        description:
+        - The name of the field to filter on.
+        - Valid filterable fields can be found [here](https://techdocs.akamai.com/linode-api/reference/get-images).
+        required: true
+        type: str
+      values:
+        description:
+        - A list of values to allow for this field.
+        - Fields will pass this filter if at least one of these values matches.
+        elements: str
+        required: true
+        type: list
+    type: list
+  order:
+    choices:
+    - desc
+    - asc
+    default: asc
+    description:
+    - The order to list Images in.
+    required: false
+    type: str
+  order_by:
+    description:
+    - The attribute to order Images by.
+    required: false
+    type: str
+requirements:
+- python >= 3
+short_description: List and filter on Images.
 """
 EXAMPLES = r"""
+- name: List all of the images for the current Linode Account
+  linode.cloud.image_list: {}
+- name: List the latest 5 images for the current Linode Account
+  linode.cloud.image_list:
+    count: 5
+    order_by: created
+    order: desc
+- name: Resolve all Alpine Linux images
+  linode.cloud.image_list:
+    filters:
+    - name: vendor
+      values: Alpine
 """
 RETURN = r"""
+images:
+  description: The returned Images.
+  elements: dict
+  returned: always
+  sample:
+  - - capabilities:
+      - cloud-init
+      - distributed-sites
+      created: '2021-08-14T22:44:02'
+      created_by: linode
+      deprecated: false
+      description: Example image description.
+      eol: '2026-07-01T04:00:00'
+      expiry: null
+      id: private/15
+      image_sharing:
+        shared_by: null
+        shared_with:
+          sharegroup_count: 0
+          sharegroup_list_url: /images/private/15/sharegroups
+      is_public: false
+      is_shared: false
+      label: Debian 11
+      regions:
+      - region: us-iad
+        status: available
+      size: 2500
+      status: available
+      tags:
+      - repair-image
+      - fix-1
+      total_size: 1234567
+      type: manual
+      updated: '2021-08-14T22:44:02'
+      vendor: Debian
+  type: list
 """
 
 if __name__ == "__main__":

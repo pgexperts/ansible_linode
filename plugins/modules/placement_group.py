@@ -88,10 +88,100 @@ CREATE_FIELDS = {
 MUTABLE_FIELDS = {"label"}
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Manage a Linode Placement Group.
+module: placement_group
+notes: []
+options:
+  id:
+    description:
+    - The unique ID of the placement group.
+    required: false
+    type: int
+  label:
+    description:
+    - The label of the Placement Group. This field can only contain ASCII letters,
+      digits and dashes.
+    required: false
+    type: str
+  placement_group_policy:
+    choices:
+    - flexible
+    - strict
+    description:
+    - The policy for assigning Linodes to this placement group.
+    required: false
+    type: str
+  placement_group_type:
+    description:
+    - The type of this placement group.
+    required: false
+    type: str
+  region:
+    description:
+    - The region that the placement group is in.
+    required: false
+    type: str
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The desired state of the target.
+    required: true
+    type: str
+requirements:
+- python >= 3
+short_description: Manage a Linode Placement Group.
 """
 EXAMPLES = r"""
+- name: Create a placement group
+  linode.cloud.placement_group:
+    label: my-pg
+    region: us-east
+    placement_group_type: anti_affinity:local
+    placement_group_policy: flexible
+    state: present
+- name: Update a Linode placement group label
+  linode.cloud.placement_group:
+    id: 123
+    label: my-pg-updated
+    state: present
+- name: Delete a placement group by label
+  linode.cloud.placement_group:
+    label: my-pg
+    state: absent
+- name: Delete a placement group by id
+  linode.cloud.placement_group:
+    id: 123
+    state: absent
 """
 RETURN = r"""
+placement_group:
+  description: The Placement Group in JSON serialized form.
+  returned: always
+  sample:
+  - id: 123
+    is_compliant: true
+    label: my-pg
+    members:
+    - is_compliant: true
+      linode_id: 123
+    placement_group_policy: flexible
+    placement_group_type: anti_affinity:local
+    region: eu-west
+  type: dict
 """
 
 

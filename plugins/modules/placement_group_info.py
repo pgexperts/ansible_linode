@@ -38,10 +38,52 @@ module = InfoModule(
 SPECDOC_META = module.spec
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get info about a Linode Placement Group.
+module: placement_group_info
+notes: []
+options:
+  id:
+    description:
+    - The ID of the Placement Group to resolve.
+    required: true
+    type: int
+requirements:
+- python >= 3
+short_description: Get info about a Linode Placement Group.
 """
 EXAMPLES = r"""
+- name: Get info about a Linode placement group
+  linode.cloud.placement_group_info:
+    api_version: v4beta
+    id: 123
 """
 RETURN = r"""
+placement_group:
+  description: The returned Placement Group.
+  returned: always
+  sample:
+  - id: 123
+    is_compliant: true
+    label: test
+    members:
+    - is_compliant: true
+      linode_id: 123
+    placement_group_policy: strict
+    placement_group_type: anti_affinity:local
+    region: eu-west
+  type: dict
 """
 
 if __name__ == "__main__":

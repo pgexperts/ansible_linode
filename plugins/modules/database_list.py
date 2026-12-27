@@ -91,10 +91,110 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- List and filter on Linode Managed Databases.
+module: database_list
+notes: []
+options:
+  count:
+    description:
+    - The number of results to return.
+    - If undefined, all results will be returned.
+    required: false
+    type: int
+  filters:
+    description:
+    - A list of filters to apply to the resulting databases.
+    elements: dict
+    required: false
+    suboptions:
+      name:
+        description:
+        - The name of the field to filter on.
+        - 'Valid filterable attributes can be found here: https://techdocs.akamai.com/linode-api/reference/get-databases-engines'
+        required: true
+        type: str
+      values:
+        description:
+        - A list of values to allow for this field.
+        - Fields will pass this filter if at least one of these values matches.
+        elements: str
+        required: true
+        type: list
+    type: list
+  order:
+    choices:
+    - desc
+    - asc
+    default: asc
+    description:
+    - The order to list databases in.
+    required: false
+    type: str
+  order_by:
+    description:
+    - The attribute to order databases by.
+    required: false
+    type: str
+requirements:
+- python >= 3
+short_description: List and filter on Linode Managed Databases.
 """
 EXAMPLES = r"""
+- name: List all of the databases for the current Linode Account
+  linode.cloud.database_list: {}
+- name: Resolve all MySQL databases for the current Linode Account
+  linode.cloud.database_list:
+    filters:
+    - name: engine
+      values: mysql
 """
 RETURN = r"""
+databases:
+  description: The returned database.
+  elements: dict
+  returned: always
+  sample:
+  - - allow_list:
+      - 203.0.113.1/32
+      - 192.0.1.0/24
+      cluster_size: 3
+      created: '2022-01-01T00:01:01'
+      encrypted: false
+      engine: mysql
+      hosts:
+        primary: lin-123-456-mysql-mysql-primary.servers.linodedb.net
+        standby: lin-123-456-mysql-primary-private.servers.linodedb.net
+      id: 123
+      instance_uri: /v4/databases/mysql/instances/123
+      label: example-db
+      private_network:
+        public_access: true
+        subnet_id: 456
+        vpc_id: 123
+      region: us-east
+      status: active
+      type: g6-dedicated-2
+      updated: '2022-01-01T00:01:01'
+      updates:
+        day_of_week: 1
+        duration: 3
+        frequency: weekly
+        hour_of_day: 0
+        week_of_month: null
+      version: 8.0.30
+  type: list
 """
 
 

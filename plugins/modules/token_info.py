@@ -51,10 +51,56 @@ module = InfoModule(
 SPECDOC_META = module.spec
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get info about a Linode Personal Access Token.
+module: token_info
+notes: []
+options:
+  id:
+    description:
+    - The ID of the Personal Access Token to resolve.
+    required: false
+    type: int
+  label:
+    description:
+    - The label of the Personal Access Token to resolve.
+    required: false
+    type: str
+requirements:
+- python >= 3
+short_description: Get info about a Linode Personal Access Token.
 """
 EXAMPLES = r"""
+- name: Get info about a token by label
+  linode.cloud.token_info:
+    label: my-token
+- name: Get info about a token by ID
+  linode.cloud.token_info:
+    id: 12345
 """
 RETURN = r"""
+token:
+  description: The returned Personal Access Token.
+  returned: always
+  sample:
+  - created: '2018-01-01T00:01:01'
+    expiry: '2018-01-01T13:46:32'
+    id: 123
+    label: linode-cli
+    scopes: '*'
+    token: abcdefghijklmnop
+  type: dict
 """
 
 if __name__ == "__main__":

@@ -88,10 +88,103 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Make an arbitrary Linode API request.
+- 'The Linode API documentation can be found here: https://techdocs.akamai.com/linode-api/reference'
+module: api_request
+notes: []
+options:
+  body:
+    description:
+    - The body of the request.
+    - This is a YAML structure that will be marshalled to JSON.
+    required: false
+    type: dict
+  body_json:
+    description:
+    - The body of the request in JSON format.
+    required: false
+    type: str
+  filters:
+    description:
+    - A YAML structure corresponding to the X-Filter request header.
+    - 'See: https://techdocs.akamai.com/linode-api/reference'
+    required: false
+    type: dict
+  method:
+    choices:
+    - POST
+    - PUT
+    - GET
+    - DELETE
+    description:
+    - The HTTP method of the request or response.
+    required: true
+    type: str
+  path:
+    description:
+    - The relative path to the endpoint to make a request to.
+    - e.g. "linode/instances"
+    required: true
+    type: str
+requirements:
+- python >= 3
+short_description: 'Make an arbitrary Linode API request. The Linode API documentation
+  can be found here: https://techdocs.akamai.com/linode-api/reference'
 """
 EXAMPLES = r"""
+- name: Get all available LKE versions
+  linode.cloud.api_request:
+    path: lke/versions
+    method: GET
+- name: Manually create a domain
+  linode.cloud.api_request:
+    path: domains
+    method: POST
+    body:
+      domain: my-domain.com
+      type: master
+      soa_email: myemail@example.com
 """
 RETURN = r"""
+body:
+  description: The deserialized response body.
+  returned: always
+  sample:
+  - axfr_ips: []
+    description: null
+    domain: example.org
+    expire_sec: 300
+    group: null
+    id: 1234
+    master_ips: []
+    refresh_sec: 300
+    retry_sec: 300
+    soa_email: admin@example.org
+    status: active
+    tags:
+    - example tag
+    - another example
+    ttl_sec: 300
+    type: master
+  type: dict
+status:
+  description: The response status code.
+  returned: always
+  sample:
+  - 200
+  type: int
 """
 
 

@@ -92,10 +92,113 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Create and delete Linode resource locks.
+- Resource locks protect resources from accidental deletion.
+- Locks can only be created and deleted by unrestricted users.
+- 'NOTE: Locks cannot be updated. To change a lock, delete it and create a new one.'
+module: lock
+notes: []
+options:
+  entity_id:
+    description:
+    - The ID of the entity to lock.
+    required: false
+    type: int
+  entity_type:
+    choices:
+    - linode
+    - volume
+    - nodebalancer
+    - lkecluster
+    - lkenodepool
+    description:
+    - The type of entity to lock.
+    - 'Supported entity types: ''linode'', ''volume'', ''nodebalancer'', ''lkecluster'',
+      ''lkenodepool''.'
+    required: false
+    type: str
+  id:
+    description:
+    - The ID of the lock to delete.
+    - Only used when state is absent; ignored when state is present.
+    required: false
+    type: int
+  lock_type:
+    choices:
+    - cannot_delete
+    - cannot_delete_with_subresources
+    description:
+    - The type of lock to apply.
+    - Only one delete-protection lock may exist per resource at a time.
+    - '''cannot_delete'' - Prevents deletion of the entity.'
+    - '''cannot_delete_with_subresources'' - Prevents deletion of the '
+    - entity and its subresources (disks, configs, etc.).
+    required: false
+    type: str
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The state of the lock.
+    required: true
+    type: str
+requirements:
+- python >= 3
+short_description: 'Create and delete Linode resource locks. Resource locks protect
+  resources from accidental deletion. Locks can only be created and deleted by unrestricted
+  users. NOTE: Locks cannot be updated. To change a lock, delete it and create a new
+  one.'
 """
 EXAMPLES = r"""
+- name: Create a lock on a Linode instance
+  linode.cloud.lock:
+    entity_type: linode
+    entity_id: 12345
+    lock_type: cannot_delete
+    state: present
+- name: Create a lock with subresource protection
+  linode.cloud.lock:
+    entity_type: linode
+    entity_id: 12345
+    lock_type: cannot_delete_with_subresources
+    state: present
+- name: Create a lock on a NodeBalancer
+  linode.cloud.lock:
+    entity_type: nodebalancer
+    entity_id: 12345
+    lock_type: cannot_delete
+    state: present
+- name: Delete a lock by ID
+  linode.cloud.lock:
+    id: 67890
+    state: absent
 """
 RETURN = r"""
+lock:
+  description: The lock in JSON serialized form.
+  returned: always
+  sample:
+  - entity:
+      id: 6003234
+      label: my-linode
+      type: linode
+      url: /v4/linode/instances/6003234
+    id: 1
+    lock_type: cannot_delete
+  type: dict
 """
 
 

@@ -85,10 +85,103 @@ SPECDOC_META = SpecDocMeta(
 MUTABLE_FIELDS: Set[str] = {"tags"}
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Manage a Linode Reserved IPv4 Address.
+- 'NOTE: Reserved IP feature may not currently be available to all users.'
+- 'NOTE: When creating a reservation by region (without specifying an address), '
+- "this module is NOT idempotent \u2014 each run will allocate a new billable reserved "
+- 'IP address. To manage an existing reservation idempotently, '
+- specify the address parameter.
+module: reserved_ip
+notes: []
+options:
+  address:
+    description:
+    - The reserved IPv4 address.
+    - Required when deleting (state=absent) or updating an existing reserved IP.
+    required: false
+    type: str
+  region:
+    description:
+    - The Region in which to reserve the IP address.
+    - Required when creating a new reservation (state=present without an existing
+      address).
+    required: false
+    type: str
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The state of this reserved IP address.
+    required: true
+    type: str
+  tags:
+    description:
+    - Tags to apply to this reserved IP address.
+    - 'NOTE: Tags are replaced entirely on update, not appended.'
+    elements: str
+    required: false
+    type: list
+requirements:
+- python >= 3
+short_description: "Manage a Linode Reserved IPv4 Address. NOTE: Reserved IP feature\
+  \ may not currently be available to all users. NOTE: When creating a reservation\
+  \ by region (without specifying an address),  this module is NOT idempotent \u2014\
+  \ each run will allocate a new billable reserved  IP address. To manage an existing\
+  \ reservation idempotently,  specify the address parameter."
 """
 EXAMPLES = r"""
+- name: Reserve an IP in us-east
+  linode.cloud.reserved_ip:
+    region: us-east
+    state: present
+  register: reserved_ip
+- name: Reserve an IP with tags
+  linode.cloud.reserved_ip:
+    region: us-east
+    tags:
+    - lb
+    - prod
+    state: present
+- name: Unreserve (delete) a reserved IP
+  linode.cloud.reserved_ip:
+    address: 192.0.2.141
+    state: absent
 """
 RETURN = r"""
+reserved_ip:
+  description: The reserved IP address in JSON serialized form.
+  returned: always
+  sample:
+  - address: 192.0.2.141
+    assigned_entity: null
+    gateway: 192.0.2.1
+    interface_id: null
+    linode_id: null
+    prefix: 24
+    public: true
+    rdns: ''
+    region: us-east
+    reserved: true
+    subnet_mask: 255.255.255.0
+    tags:
+    - lb
+    - prod
+    type: ipv4
+    vpc_nat_1_1: null
+  type: dict
 """
 
 

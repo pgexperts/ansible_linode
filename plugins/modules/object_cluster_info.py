@@ -79,10 +79,71 @@ FILTERABLE_FIELDS = [
 ]
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- '**NOTE: This module has been deprecated because it relies on deprecated API endpoints.
+  Going forward, `region` will be the preferred way to designate where Object Storage
+  resources should be created.**'
+- Get info about a Linode Object Storage Cluster.
+module: object_cluster_info
+notes: []
+options:
+  domain:
+    description:
+    - The domain of the clusters.
+    required: false
+    type: str
+  id:
+    description:
+    - The unique id given to the clusters.
+    required: false
+    type: str
+  region:
+    description:
+    - The region the clusters are in.
+    required: false
+    type: str
+  static_site_domain:
+    description:
+    - The static-site domain of the clusters.
+    required: false
+    type: str
+requirements:
+- python >= 3
+short_description: '**NOTE: This module has been deprecated because it relies on deprecated
+  API endpoints. Going forward, `region` will be the preferred way to designate where
+  Object Storage resources should be created.** Get info about a Linode Object Storage
+  Cluster.'
 """
 EXAMPLES = r"""
+- name: Get info about clusters in us-east
+  linode.cloud.object_cluster_info:
+    region: us-east
+- name: Get info about the cluster with id us-east-1
+  linode.cloud.object_cluster_info:
+    id: us-east-1
 """
 RETURN = r"""
+clusters:
+  description: The Object Storage clusters in JSON serialized form.
+  returned: always
+  sample:
+  - - domain: us-east-1.linodeobjects.com
+      id: us-east-1
+      region: us-east
+      static_site_domain: website-us-east-1.linodeobjects.com
+      status: available
+  type: list
 """
 
 

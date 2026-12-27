@@ -61,10 +61,64 @@ SPECDOC_META = SpecDocMeta(
 MUTABLE_FIELDS = {"label"}
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Manage a Linode SSH key.
+module: ssh_key
+notes: []
+options:
+  label:
+    description:
+    - This SSH key's unique label.
+    required: true
+    type: str
+  ssh_key:
+    description:
+    - The SSH public key value.
+    required: false
+    type: str
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The state of this SSH key.
+    required: true
+    type: str
+requirements:
+- python >= 3
+short_description: Manage a Linode SSH key.
 """
 EXAMPLES = r"""
+- name: Create a basic SSH key
+  linode.cloud.ssh_key:
+    label: my-ssh-key
+    state: present
+- name: Delete a SSH key
+  linode.cloud.ssh_key:
+    label: my-ssh-key
+    state: absent
 """
 RETURN = r"""
+ssh_key:
+  description: The created SSH key in JSON serialized form.
+  returned: always
+  sample:
+  - created: '2018-01-01T00:01:01'
+    id: 42
+    label: My SSH Key
+    ssh_key: ssh-rsa AAAA_valid_public_ssh_key_123456785== user@their-computer
+  type: dict
 """
 
 

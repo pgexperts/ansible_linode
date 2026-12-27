@@ -391,10 +391,463 @@ SPECDOC_META = SpecDocMeta(
 
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Create, read, and update a Linode MySQL database.
+module: database_mysql_v2
+notes: []
+options:
+  allow_list:
+    description:
+    - A list of IP addresses and CIDR ranges that can access the Managed Database.
+    elements: str
+    required: false
+    type: list
+  cluster_size:
+    description:
+    - The number of Linode instance nodes deployed to the Managed Database.
+    required: false
+    type: int
+  detach_private_network:
+    default: false
+    description:
+    - If true, the Managed Database will be detached from its current private network
+      when `private_network` is null.
+    - If the Managed Database is not currently attached to a private network or the
+      private_network field is specified, this option has no effect.
+    - This is not necessary when switching between VPC subnets.
+    required: false
+    type: bool
+  engine:
+    description:
+    - The Managed Database engine in engine/version format.
+    required: false
+    type: str
+  engine_config:
+    description:
+    - Various parameters used to configure this database's underlying engine.
+    - 'NOTE: If a configuration parameter is not current accepted by this field, configure
+      using the linode.cloud.api_request module.'
+    required: false
+    suboptions:
+      binlog_retention_period:
+        description:
+        - The minimum amount of time in seconds to keep binlog entries before deletion.
+        - This may be extended for use cases like MySQL Debezium Kafka connector.
+        required: false
+        type: int
+      mysql:
+        description:
+        - MySQL specific configuration fields.
+        required: false
+        suboptions:
+          connect_timeout:
+            description:
+            - The number of seconds that the mysqld server waits for a connect packet
+              before responding with Bad handshake.
+            required: false
+            type: int
+          default_time_zone:
+            description:
+            - Default server time zone as an offset from UTC (from -12:00 to +12:00),
+              a time zone name, or 'SYSTEM' to use the MySQL server default.
+            required: false
+            type: str
+          group_concat_max_len:
+            description:
+            - The maximum permitted result length in bytes for the GROUP_CONCAT()
+              function.
+            required: false
+            type: int
+          information_schema_stats_expiry:
+            description:
+            - The time, in seconds, before cached statistics expire.
+            required: false
+            type: int
+          innodb_change_buffer_max_size:
+            description:
+            - Maximum size for the InnoDB change buffer, as a percentage of the total
+              size of the buffer pool.
+            required: false
+            type: int
+          innodb_flush_neighbors:
+            description:
+            - Specifies whether flushing a page from the InnoDB buffer pool also flushes
+              other dirty pages in the same extent.
+            required: false
+            type: int
+          innodb_ft_min_token_size:
+            description:
+            - Minimum length of words that are stored in an InnoDB FULLTEXT index.
+            required: false
+            type: int
+          innodb_ft_server_stopword_table:
+            description:
+            - This option is used to specify your own InnoDB FULLTEXT index stopword
+              list for all InnoDB tables.
+            required: false
+            type: str
+          innodb_lock_wait_timeout:
+            description:
+            - The length of time in seconds an InnoDB transaction waits for a row
+              lock before giving up.
+            required: false
+            type: int
+          innodb_log_buffer_size:
+            description:
+            - The size in bytes of the buffer that InnoDB uses to write to the log
+              files on disk.
+            required: false
+            type: int
+          innodb_online_alter_log_max_size:
+            description:
+            - The upper limit in bytes on the size of the temporary log files used
+              during online DDL operations for InnoDB tables.
+            required: false
+            type: int
+          innodb_read_io_threads:
+            description:
+            - The number of I/O threads for read operations in InnoDB.
+            required: false
+            type: int
+          innodb_rollback_on_timeout:
+            description:
+            - When enabled a transaction timeout causes InnoDB to abort and roll back
+              the entire transaction.
+            required: false
+            type: bool
+          innodb_thread_concurrency:
+            description:
+            - Defines the maximum number of threads permitted inside of InnoDB.
+            required: false
+            type: int
+          innodb_write_io_threads:
+            description:
+            - The number of I/O threads for write operations in InnoDB.
+            required: false
+            type: int
+          interactive_timeout:
+            description:
+            - The number of seconds the server waits for activity on an interactive
+              connection before closing it.
+            required: false
+            type: int
+          internal_tmp_mem_storage_engine:
+            choices:
+            - TempTable
+            - MEMORY
+            description:
+            - The storage engine for in-memory internal temporary tables.
+            required: false
+            type: str
+          max_allowed_packet:
+            description:
+            - Size of the largest message in bytes that can be received by the server.
+            - Default is 67108864 (64M).
+            required: false
+            type: int
+          max_heap_table_size:
+            description:
+            - Limits the size of internal in-memory tables.
+            - Also set tmp_table_size.
+            - Default is 16777216 (16M).
+            required: false
+            type: int
+          net_buffer_length:
+            description:
+            - Start sizes of connection buffer and result buffer.
+            - Default is 16384 (16K).
+            required: false
+            type: int
+          net_read_timeout:
+            description:
+            - The number of seconds to wait for more data from a connection before
+              aborting the read.
+            required: false
+            type: int
+          net_write_timeout:
+            description:
+            - The number of seconds to wait for a block to be written to a connection
+              before aborting the write.
+            required: false
+            type: int
+          sort_buffer_size:
+            description:
+            - Sort buffer size in bytes for ORDER BY optimization.
+            - Default is 262144 (256K).
+            required: false
+            type: int
+          sql_mode:
+            description:
+            - Global SQL mode.
+            - Set to empty to use MySQL server defaults.
+            required: false
+            type: str
+          sql_require_primary_key:
+            description:
+            - Require primary key to be defined for new tables or old tables modified
+              with ALTER TABLE and fail if missing.
+            required: false
+            type: bool
+          tmp_table_size:
+            description:
+            - Limits the size of internal in-memory tables.
+            - Also sets max_heap_table_size.
+            - Default is 16777216 (16M).
+            required: false
+            type: int
+          wait_timeout:
+            description:
+            - The number of seconds the server waits for activity on a noninteractive
+              connection before closing it.
+            required: false
+            type: int
+        type: dict
+    type: dict
+  fork:
+    description:
+    - Information about a database to fork from.
+    required: false
+    suboptions:
+      restore_time:
+        description:
+        - The database timestamp from which it was restored.
+        required: false
+        type: str
+      source:
+        description:
+        - The instance id of the database that was forked from.
+        required: false
+        type: int
+    type: dict
+  label:
+    description:
+    - The label of the Managed Database.
+    required: false
+    type: str
+  private_network:
+    description:
+    - Restricts access to this database using a virtual private cloud (VPC) that you've
+      configured in the region where the database will live.
+    required: false
+    suboptions:
+      public_access:
+        default: false
+        description:
+        - Set to `true` to allow clients outside of the VPC to connect to the database
+          using a public IP address.
+        required: false
+        type: bool
+      subnet_id:
+        description:
+        - The ID of the VPC subnet to restrict access to this database using.
+        required: true
+        type: int
+      vpc_id:
+        description:
+        - The ID of the virtual private cloud (VPC) to restrict access to this database
+          using
+        required: true
+        type: int
+    type: dict
+  region:
+    description:
+    - The region of the Managed Database.
+    required: false
+    type: str
+  state:
+    choices:
+    - resume
+    - suspend
+    - present
+    - absent
+    description:
+    - The desired state of the Managed Database.
+    required: true
+    type: str
+  type:
+    description:
+    - The Linode Instance type used by the Managed Database for its nodes.
+    required: false
+    type: str
+  updates:
+    description:
+    - Configuration settings for automated patch update maintenance for the Managed
+      Database.
+    required: false
+    suboptions:
+      day_of_week:
+        choices:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        description:
+        - The day to perform maintenance. 1=Monday, 2=Tuesday, etc.
+        required: true
+        type: int
+      duration:
+        description:
+        - The maximum maintenance window time in hours.
+        required: true
+        type: int
+      frequency:
+        choices:
+        - weekly
+        default: weekly
+        description:
+        - The frequency at which maintenance occurs.
+        required: false
+        type: str
+      hour_of_day:
+        description:
+        - The hour to begin maintenance based in UTC time.
+        required: true
+        type: int
+    type: dict
+  wait_timeout:
+    default: 2700
+    description:
+    - The maximum number of seconds a poll operation can take before raising an error.
+    required: false
+    type: int
+requirements:
+- python >= 3
+short_description: Create, read, and update a Linode MySQL database.
 """
 EXAMPLES = r"""
+- name: Create a basic MySQL database
+  linode.cloud.database_mysql_v2:
+    label: my-db
+    region: us-mia
+    engine: mysql/8
+    type: g6-nanode-1
+    allow_list:
+    - 0.0.0.0/0
+    state: present
+- name: Create a MySQL database with three nodes
+  linode.cloud.database_mysql_v2:
+    label: my-db
+    region: us-mia
+    engine: mysql/8
+    type: g6-standard-1
+    cluster_size: 3
+    allow_list:
+    - 0.0.0.0/0
+    state: present
+- name: Create a MySQL database with an explicit maintenance schedule and engine configuration
+  linode.cloud.database_mysql_v2:
+    label: my-db
+    region: us-mia
+    engine: mysql/8
+    type: g6-nanode-1
+    engine_config:
+      binlog_retention_period: 600
+      mysql:
+        connect_timeout: 20
+    updates:
+      duration: 4
+      frequency: weekly
+      hour_of_day: 16
+      day_of_week: 4
+    state: present
+- name: Create a MySQL database forked from another database
+  linode.cloud.database_mysql_v2:
+    label: my-db
+    region: us-mia
+    engine: mysql/8
+    type: g6-nanode-1
+    fork:
+      source: 12345
+    state: present
+- name: Create a MySQL database attached to a VPC
+  linode.cloud.database_mysql_v2:
+    label: my-db
+    region: us-mia
+    engine: mysql/8
+    type: g6-nanode-1
+    private_network:
+      vpc_id: 123
+      subnet_id: 456
+      public_access: true
+    state: present
+- name: Delete a MySQL database
+  linode.cloud.database_mysql_v2:
+    label: my-db
+    state: absent
 """
 RETURN = r"""
+credentials:
+  description: The root username and password for an accessible Managed MySQL Database.
+  returned: always
+  sample:
+  - password: s3cur3P@ssw0rd
+    username: akmadmin
+  type: dict
+database:
+  description: The database in JSON serialized form.
+  returned: always
+  sample:
+  - allow_list:
+    - 10.0.0.3/32
+    cluster_size: 3
+    created: '2025-02-10T20:10:20'
+    encrypted: true
+    engine: mysql
+    engine_config:
+      binlog_retention_period: 600
+      mysql:
+        connect_timeout: 20
+    hosts:
+      primary: a225891-akamai-prod-1798333-default.g2a.akamaidb.net
+      standby: replica-a225891-akamai-prod-1798333-default.g2a.akamaidb.net
+    id: 12345
+    label: my-db
+    members:
+      172.104.207.136: primary
+      194.195.112.177: failover
+      45.79.126.72: failover
+    oldest_restore_time: '2025-02-10T20:15:07'
+    platform: rdbms-default
+    port: 11876
+    private_network:
+      public_access: true
+      subnet_id: 456
+      vpc_id: 123
+    region: ap-west
+    ssl_connection: true
+    status: active
+    total_disk_size_gb: 30
+    type: g6-standard-1
+    updated: '2025-02-10T20:25:55'
+    updates:
+      day_of_week: 4
+      duration: 4
+      frequency: weekly
+      hour_of_day: 16
+      pending: []
+    used_disk_size_gb: 0
+    version: 8.0.35
+  type: dict
+ssl_cert:
+  description: The SSL CA certificate for an accessible Managed MySQL Database.
+  returned: always
+  sample:
+  - ca_certificate: LS0tLS1CRUdJ...==
+  type: dict
 """
 
 

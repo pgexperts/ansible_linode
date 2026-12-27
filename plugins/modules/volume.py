@@ -123,10 +123,152 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Manage a Linode Volume.
+module: volume
+notes: []
+options:
+  attached:
+    default: true
+    description:
+    - If true, the volume will be attached to a Linode. Otherwise, the volume will
+      be detached.
+    required: false
+    type: bool
+  config_id:
+    description:
+    - When creating a Volume attached to a Linode, the ID of the Linode Config to
+      include the new Volume in.
+    required: false
+    type: int
+  encryption:
+    choices:
+    - disabled
+    - enabled
+    description:
+    - Enables encryption on the volume. Full disk encryption ensures the data stored
+      on a block storage volume drive is secure.
+    required: false
+    type: str
+  label:
+    description:
+    - "The Volume\u2019s label, which is also used in the filesystem_path of the resulting\
+      \ volume."
+    required: false
+    type: str
+  linode_id:
+    description:
+    - The Linode this volume should be attached to upon creation.
+    - If not given, the volume will be created without an attachment.
+    required: false
+    type: int
+  region:
+    description:
+    - The location to deploy the volume in.
+    - See https://api.linode.com/v4/regions
+    required: false
+    type: str
+  size:
+    description:
+    - The size of this volume, in GB.
+    - Be aware that volumes may only be resized up after creation.
+    required: false
+    type: int
+  source_volume_id:
+    description:
+    - The volume id of the desired volume to clone.
+    required: false
+    type: int
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The desired state of the target.
+    required: true
+    type: str
+  tags:
+    description:
+    - The tags to be attached to the volume.
+    required: false
+    type: list
+  wait_timeout:
+    default: 240
+    description:
+    - The amount of time, in seconds, to wait for a volume to have the active status.
+    required: false
+    type: int
+requirements:
+- python >= 3
+short_description: Manage a Linode Volume.
 """
 EXAMPLES = r"""
+- name: Create a volume attached to an instance
+  linode.cloud.volume:
+    label: example-volume
+    region: us-east
+    size: 30
+    linode_id: 12345
+    state: present
+- name: Create an unattached volume
+  linode.cloud.volume:
+    label: example-volume
+    region: us-east
+    size: 30
+    state: present
+- name: Resize a volume
+  linode.cloud.volume:
+    label: example-volume
+    size: 50
+    state: present
+- name: Detach a volume
+  linode.cloud.volume:
+    label: example-volume
+    attached: false
+    state: present
+- name: Delete a volume
+  linode.cloud.volume:
+    label: example-volume
+    state: absent
+- name: Create an cloned volume
+  linode.cloud.volume:
+    source_volume_id: 1234
+    label: example-volume
+    region: us-east
+    size: 30
+    state: present
 """
 RETURN = r"""
+volume:
+  description: The volume in JSON serialized form.
+  returned: always
+  sample:
+  - created: '2018-01-01T00:01:01'
+    filesystem_path: /dev/disk/by-id/scsi-0Linode_Volume_my-volume
+    hardware_type: nvme
+    id: 12345
+    label: my-volume
+    linode_id: 12346
+    linode_label: linode123
+    region: us-east
+    size: 30
+    status: active
+    tags:
+    - example tag
+    - another example
+    updated: '2018-01-01T00:01:01'
+  type: dict
 """
 
 

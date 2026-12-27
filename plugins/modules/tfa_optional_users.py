@@ -56,10 +56,54 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Manage the list of account users exempt from multi-factor authentication (MFA) enforcement.
+- This module does not change the account-wide enforcement policy.
+module: tfa_optional_users
+notes: []
+options:
+  usernames:
+    description:
+    - The complete list of usernames to exempt from MFA enforcement.
+    - Users not listed lose their exemption. An empty list clears all exemptions.
+      List order does not matter.
+    elements: str
+    required: true
+    type: list
+requirements:
+- python >= 3
+short_description: Manage the list of account users exempt from multi-factor authentication
+  (MFA) enforcement. This module does not change the account-wide enforcement policy.
 """
 EXAMPLES = r"""
+- name: Set the complete MFA exemption list
+  linode.cloud.tfa_optional_users:
+    usernames:
+    - example-user
+- name: Remove all MFA exemptions
+  linode.cloud.tfa_optional_users:
+    usernames: []
 """
 RETURN = r"""
+tfa_optional_users:
+  description: The current list of exempt users.
+  elements: dict
+  returned: always
+  sample:
+  - - url: /account/users/example-user
+      username: example-user
+  type: list
 """
 
 

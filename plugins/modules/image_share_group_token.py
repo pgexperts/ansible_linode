@@ -69,10 +69,77 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Manage an Image Share Group Token.
+module: image_share_group_token
+notes: []
+options:
+  label:
+    description:
+    - This Image Share Group Token's unique label.
+    required: true
+    type: str
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The desired state of the target.
+    required: true
+    type: str
+  valid_for_sharegroup_uuid:
+    description:
+    - The UUID of the Image Share Group that this token is valid for.
+    required: false
+    type: str
+requirements:
+- python >= 3
+short_description: Manage an Image Share Group Token.
 """
 EXAMPLES = r"""
+- name: Create an image share group token
+  linode.cloud.image_share_group_token:
+    label: my-sharegroup-token
+    valid_for_sharegroup_uuid: 1533863e-16a4-47b5-b829-ac0f35c13278
+    state: present
+- name: Delete an image share group token
+  linode.cloud.image_share_group_token:
+    label: my-sharegroup-token
+    state: absent
 """
 RETURN = r"""
+image_share_group_token:
+  description: The Image Share Group Token in JSON serialized form.
+  returned: always
+  sample:
+  - created: '2025-08-04T10:09:09'
+    expiry: null
+    label: Backend Services - Engineering
+    sharegroup_label: DevOps Base Images
+    sharegroup_uuid: e1d0e58b-f89f-4237-84ab-b82077342359
+    status: active
+    token_uuid: 13428362-5458-4dad-b14b-8d0d4d648f8c
+    updated: null
+    valid_for_sharegroup_uuid: e1d0e58b-f89f-4237-84ab-b82077342359
+  type: dict
+single_use_token:
+  description: The single use token string to provide to a Image Share Group Producer
+    to be added to the share group.
+  returned: always
+  sample:
+  - token: abcdefghijklmnopqrstuvwxyz1234567890
+  type: str
 """
 
 

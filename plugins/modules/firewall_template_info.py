@@ -43,10 +43,67 @@ SPECDOC_META = module.spec
 
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get info about a Linode Firewall Template.
+module: firewall_template_info
+notes: []
+options:
+  slug:
+    description:
+    - The Slug of the Firewall Template to resolve.
+    required: true
+    type: str
+requirements:
+- python >= 3
+short_description: Get info about a Linode Firewall Template.
 """
 EXAMPLES = r"""
+- name: Get info about a Firewall Template by slug
+  linode.cloud.firewall_template_info:
+    slug: public
 """
 RETURN = r"""
+firewall_template:
+  description: The returned Firewall Template.
+  returned: always
+  sample:
+  - rules:
+      inbound:
+      - action: ACCEPT
+        addresses:
+          ipv4:
+          - 0.0.0.0/0
+          ipv6:
+          - ::/0
+        description: Accept inbound SSH
+        label: accept-inbound-ssh
+        ports: '22'
+        protocol: TCP
+      - action: ACCEPT
+        addresses:
+          ipv4:
+          - 0.0.0.0/0
+          ipv6:
+          - ::/0
+        description: Accept inbound ICMP
+        label: accept-inbound-icmp
+        protocol: ICMP
+      inbound_policy: DROP
+      outbound: []
+      outbound_policy: ACCEPT
+    slug: public
+  type: dict
 """
 
 if __name__ == "__main__":

@@ -544,10 +544,622 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Create, read, and update a Linode PostgreSQL database.
+module: database_postgresql_v2
+notes: []
+options:
+  allow_list:
+    description:
+    - A list of IP addresses and CIDR ranges that can access the Managed Database.
+    elements: str
+    required: false
+    type: list
+  cluster_size:
+    description:
+    - The number of Linode instance nodes deployed to the Managed Database.
+    required: false
+    type: int
+  detach_private_network:
+    default: false
+    description:
+    - If true, the Managed Database will be detached from its current private network
+      when `private_network` is null.
+    - If the Managed Database is not currently attached to a private network or the
+      private_network field is specified, this option has no effect.
+    - This is not necessary when switching between VPC subnets.
+    required: false
+    type: bool
+  engine:
+    description:
+    - The Managed Database engine in engine/version format.
+    required: false
+    type: str
+  engine_config:
+    description:
+    - Various parameters used to configure this database's underlying engine.
+    - 'NOTE: If a configuration parameter is not current accepted by this field, configure
+      using the linode.cloud.api_request module.'
+    required: false
+    suboptions:
+      pg:
+        description:
+        - The configuration for PostgreSQL.
+        - Contains settings and controls for database behavior.
+        required: false
+        suboptions:
+          autovacuum_analyze_scale_factor:
+            description:
+            - Specifies a fraction of the table size to add to autovacuum_analyze_threshold
+              when deciding whether to trigger an ANALYZE.
+            - The default is 0.2 (20% of table size).
+            required: false
+            type: float
+          autovacuum_analyze_threshold:
+            description:
+            - Specifies the minimum number of inserted, updated or deleted tuples
+              needed to trigger an ANALYZE in any one table.
+            - The default is 50 tuples.
+            required: false
+            type: int
+          autovacuum_max_workers:
+            description:
+            - Specifies the maximum number of autovacuum processes (other than the
+              autovacuum launcher) that may be running at any one time.
+            - The default is three.
+            - This parameter can only be set at server start.
+            required: false
+            type: int
+          autovacuum_naptime:
+            description:
+            - Specifies the minimum delay between autovacuum runs on any given database.
+            - The delay is measured in seconds, and the default is one minute.
+            required: false
+            type: int
+          autovacuum_vacuum_cost_delay:
+            description:
+            - Specifies the cost delay value that will be used in automatic VACUUM
+              operations.
+            - If -1 is specified, the regular vacuum_cost_delay value will be used.
+            - The default value is 20 milliseconds.
+            required: false
+            type: int
+          autovacuum_vacuum_cost_limit:
+            description:
+            - Specifies the cost limit value that will be used in automatic VACUUM
+              operations.
+            - If -1 is specified (which is the default), the regular vacuum_cost_limit
+              value will be used.
+            required: false
+            type: int
+          autovacuum_vacuum_scale_factor:
+            description:
+            - Specifies a fraction of the table size to add to autovacuum_vacuum_threshold
+              when deciding whether to trigger a VACUUM.
+            - The default is 0.2 (20% of table size).
+            required: false
+            type: float
+          autovacuum_vacuum_threshold:
+            description:
+            - Specifies the minimum number of updated or deleted tuples needed to
+              trigger a VACUUM in any one table.
+            - The default is 50 tuples.
+            required: false
+            type: int
+          bgwriter_delay:
+            description:
+            - Specifies the delay between activity rounds for the background writer
+              in milliseconds.
+            - Default is 200.
+            required: false
+            type: int
+          bgwriter_flush_after:
+            description:
+            - Whenever more than bgwriter_flush_after bytes have been written by the
+              background writer, attempt to force the OS to issue these writes to
+              the underlying storage.
+            - Specified in kilobytes, default is 512.
+            - Setting of 0 disables forced writeback.
+            required: false
+            type: int
+          bgwriter_lru_maxpages:
+            description:
+            - In each round, no more than this many buffers will be written by the
+              background writer.
+            - Setting this to zero disables background writing.
+            - Default is 100.
+            required: false
+            type: int
+          bgwriter_lru_multiplier:
+            description:
+            - The average recent need for new buffers is multiplied by bgwriter_lru_multiplier
+              to arrive at an estimate of the number that will be needed during the
+              next round, (up to bgwriter_lru_maxpages).
+            - "1.0 represents a \u201Cjust in time\u201D policy of writing exactly\
+              \ the number of buffers predicted to be needed."
+            - Larger values provide some cushion against spikes in demand, while smaller
+              values intentionally leave writes to be done by server processes.
+            - The default is 2.0.
+            required: false
+            type: float
+          deadlock_timeout:
+            description:
+            - This is the amount of time, in milliseconds, to wait on a lock before
+              checking to see if there is a deadlock condition.
+            required: false
+            type: int
+          default_toast_compression:
+            choices:
+            - pglz
+            - lz4
+            description:
+            - Specifies the default TOAST compression method for values of compressible
+              columns (the default is lz4).
+            required: false
+            type: str
+          idle_in_transaction_session_timeout:
+            description:
+            - Time out sessions with open transactions after this number of milliseconds.
+            required: false
+            type: int
+          jit:
+            description:
+            - Controls system-wide use of Just-in-Time Compilation (JIT).
+            required: false
+            type: bool
+          max_files_per_process:
+            description:
+            - PostgreSQL maximum number of files that can be open per process.
+            required: false
+            type: int
+          max_locks_per_transaction:
+            description:
+            - PostgreSQL maximum locks per transaction.
+            required: false
+            type: int
+          max_logical_replication_workers:
+            description:
+            - PostgreSQL maximum logical replication workers (taken from the pool
+              of max_parallel_workers).
+            required: false
+            type: int
+          max_parallel_workers:
+            description:
+            - Sets the maximum number of workers that the system can support for parallel
+              queries.
+            required: false
+            type: int
+          max_parallel_workers_per_gather:
+            description:
+            - Sets the maximum number of workers that can be started by a single Gather
+              or Gather Merge node.
+            required: false
+            type: int
+          max_pred_locks_per_transaction:
+            description:
+            - PostgreSQL maximum predicate locks per transaction.
+            required: false
+            type: int
+          max_replication_slots:
+            description:
+            - PostgreSQL maximum replication slots.
+            required: false
+            type: int
+          max_slot_wal_keep_size:
+            description:
+            - PostgreSQL maximum WAL size (MB) reserved for replication slots.
+            - Default is -1 (unlimited).
+            - wal_keep_size minimum WAL size setting takes precedence over this.
+            required: false
+            type: int
+          max_stack_depth:
+            description:
+            - Maximum depth of the stack in bytes.
+            required: false
+            type: int
+          max_standby_archive_delay:
+            description:
+            - Max standby archive delay in milliseconds.
+            required: false
+            type: int
+          max_standby_streaming_delay:
+            description:
+            - Max standby streaming delay in milliseconds.
+            required: false
+            type: int
+          max_wal_senders:
+            description:
+            - PostgreSQL maximum WAL senders.
+            required: false
+            type: int
+          max_worker_processes:
+            description:
+            - Sets the maximum number of background processes that the system can
+              support.
+            required: false
+            type: int
+          password_encryption:
+            choices:
+            - md5
+            - scram-sha-256
+            description:
+            - Chooses the algorithm for encrypting passwords.
+            required: false
+            type: str
+          pg_partman_bgw.interval:
+            description:
+            - Sets the time interval to run pg_partman's scheduled tasks.
+            required: false
+            type: int
+          pg_partman_bgw.role:
+            description:
+            - Controls which role to use for pg_partman's scheduled background tasks.
+            required: false
+            type: str
+          pg_stat_monitor.pgsm_enable_query_plan:
+            description:
+            - Enables or disables query plan monitoring.
+            required: false
+            type: bool
+          pg_stat_monitor.pgsm_max_buckets:
+            description:
+            - Sets the maximum number of buckets.
+            required: false
+            type: int
+          pg_stat_statements.track:
+            choices:
+            - top
+            - all
+            - none
+            description:
+            - Controls which statements are counted.
+            - Specify 'top' to track top-level statements (those issued directly by
+              clients), 'all' to also track nested statements (such as statements
+              invoked within functions), or 'none' to disable statement statistics
+              collection.
+            - The default value is 'top'.
+            required: false
+            type: str
+          temp_file_limit:
+            description:
+            - PostgreSQL temporary file limit in KiB, -1 for unlimited.
+            required: false
+            type: int
+          timezone:
+            description:
+            - PostgreSQL service timezone.
+            required: false
+            type: str
+          track_activity_query_size:
+            description:
+            - Specifies the number of bytes reserved to track the currently executing
+              command for each active session.
+            required: false
+            type: int
+          track_commit_timestamp:
+            choices:
+            - 'on'
+            - 'off'
+            description:
+            - Record commit time of transactions.
+            required: false
+            type: str
+          track_functions:
+            choices:
+            - none
+            - pl
+            - all
+            description:
+            - Enables tracking of function call counts and time used.
+            required: false
+            type: str
+          track_io_timing:
+            description:
+            - Enables timing of database I/O calls.
+            - This parameter is off by default, because it will repeatedly query the
+              operating system for the current time, which may cause significant overhead
+              on some platforms.
+            required: false
+            type: str
+          wal_sender_timeout:
+            description:
+            - Terminate replication connections that are inactive for longer than
+              this amount of time, in milliseconds.
+            - Setting this value to zero disables the timeout.
+            required: false
+            type: int
+          wal_writer_delay:
+            description:
+            - WAL flush interval in milliseconds.
+            - Note that setting this value to lower than the default 200ms may negatively
+              impact performance.
+            required: false
+            type: int
+        type: dict
+      pg_stat_monitor_enable:
+        description:
+        - Enable the pg_stat_monitor extension.
+        - Enabling this extension will cause the cluster to be restarted.
+        - When this extension is enabled, pg_stat_statements results for utility commands
+          are unreliable.
+        required: false
+        type: bool
+      pglookout:
+        description:
+        - The configuration for pglookout.
+        - Contains controls for failover and replication settings.
+        required: false
+        suboptions:
+          max_failover_replication_time_lag:
+            description:
+            - Number of seconds of master unavailability before triggering database
+              failover to standby.
+            required: false
+            type: int
+        type: dict
+      shared_buffers_percentage:
+        description:
+        - Percentage of total RAM that the database server uses for shared memory
+          buffers.
+        - Valid range is 20-60 (float), which corresponds to 20% - 60%.
+        - This setting adjusts the shared_buffers configuration value.
+        required: false
+        type: float
+      work_mem:
+        description:
+        - Sets the maximum amount of memory to be used by a query operation (such
+          as a sort or hash table) before writing to temporary disk files, in MB.
+        - Default is 1MB + 0.075% of total RAM (up to 32MB).
+        required: false
+        type: int
+    type: dict
+  fork:
+    description:
+    - Information about a database to fork from.
+    required: false
+    suboptions:
+      restore_time:
+        description:
+        - The database timestamp from which it was restored.
+        required: false
+        type: str
+      source:
+        description:
+        - The instance id of the database that was forked from.
+        required: false
+        type: int
+    type: dict
+  label:
+    description:
+    - The label of the Managed Database.
+    required: false
+    type: str
+  private_network:
+    description:
+    - Restricts access to this database using a virtual private cloud (VPC) that you've
+      configured in the region where the database will live.
+    required: false
+    suboptions:
+      public_access:
+        default: false
+        description:
+        - Set to `true` to allow clients outside of the VPC to connect to the database
+          using a public IP address.
+        required: false
+        type: bool
+      subnet_id:
+        description:
+        - The ID of the VPC subnet to restrict access to this database using.
+        required: true
+        type: int
+      vpc_id:
+        description:
+        - The ID of the virtual private cloud (VPC) to restrict access to this database
+          using
+        required: true
+        type: int
+    type: dict
+  region:
+    description:
+    - The region of the Managed Database.
+    required: false
+    type: str
+  state:
+    choices:
+    - resume
+    - suspend
+    - present
+    - absent
+    description:
+    - The desired state of the Managed Database.
+    required: true
+    type: str
+  type:
+    description:
+    - The Linode Instance type used by the Managed Database for its nodes.
+    required: false
+    type: str
+  updates:
+    description:
+    - Configuration settings for automated patch update maintenance for the Managed
+      Database.
+    required: false
+    suboptions:
+      day_of_week:
+        choices:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        description:
+        - The day to perform maintenance. 1=Monday, 2=Tuesday, etc.
+        required: true
+        type: int
+      duration:
+        description:
+        - The maximum maintenance window time in hours.
+        required: true
+        type: int
+      frequency:
+        choices:
+        - weekly
+        default: weekly
+        description:
+        - The frequency at which maintenance occurs.
+        required: false
+        type: str
+      hour_of_day:
+        description:
+        - The hour to begin maintenance based in UTC time.
+        required: true
+        type: int
+    type: dict
+  wait_timeout:
+    default: 2700
+    description:
+    - The maximum number of seconds a poll operation can take before raising an error.
+    required: false
+    type: int
+requirements:
+- python >= 3
+short_description: Create, read, and update a Linode PostgreSQL database.
 """
 EXAMPLES = r"""
+- name: Create a basic PostgreSQL database
+  linode.cloud.database_postgresql_v2:
+    label: my-db
+    region: us-mia
+    engine: postgresql/16
+    type: g6-nanode-1
+    allow_list:
+    - 0.0.0.0/0
+    state: present
+- name: Create a PostgreSQL database with three nodes
+  linode.cloud.database_postgresql_v2:
+    label: my-db
+    region: us-mia
+    engine: postgresql/16
+    type: g6-standard-1
+    cluster_size: 3
+    allow_list:
+    - 0.0.0.0/0
+    state: present
+- name: Create a PostgreSQL database with an explicit maintenance schedule and engine
+    configuration
+  linode.cloud.database_postgresql_v2:
+    label: my-db
+    region: us-mia
+    engine: postgresql/16
+    type: g6-nanode-1
+    engine_config:
+      work_mem: 1023
+      pg:
+        autovacuum_analyze_scale_factor: 0.2
+    updates:
+      duration: 4
+      frequency: weekly
+      hour_of_day: 16
+      day_of_week: 4
+    state: present
+- name: Create a PostgreSQL database forked from another database
+  linode.cloud.database_postgresql_v2:
+    label: my-db
+    region: us-mia
+    engine: postgresql/16
+    type: g6-nanode-1
+    fork:
+      source: 12345
+    state: present
+- name: Create a PostgreSQL database attached to a VPC
+  linode.cloud.database_postgresql_v2:
+    label: my-db
+    region: us-mia
+    engine: postgresql/16
+    type: g6-nanode-1
+    private_network:
+      vpc_id: 123
+      subnet_id: 456
+      public_access: true
+    state: present
+- name: Delete a PostgreSQL database
+  linode.cloud.database_postgresql_v2:
+    label: my-db
+    state: absent
 """
 RETURN = r"""
+credentials:
+  description: The root username and password for an accessible Managed PostgreSQL
+    Database.
+  returned: always
+  sample:
+  - password: s3cur3P@ssw0rd
+    username: akmadmin
+  type: dict
+database:
+  description: The database in JSON serialized form.
+  returned: always
+  sample:
+  - allow_list:
+    - 10.0.0.3/32
+    cluster_size: 3
+    created: '2025-02-10T20:10:20'
+    encrypted: true
+    engine: postgresql
+    engine_config:
+      pg:
+        autovacuum_analyze_scale_factor: 0.2
+      work_mem: 1023
+    hosts:
+      primary: a225891-akamai-prod-1798333-default.g2a.akamaidb.net
+      standby: replica-a225891-akamai-prod-1798333-default.g2a.akamaidb.net
+    id: 12345
+    label: my-db
+    members:
+      172.104.207.136: primary
+      194.195.112.177: failover
+      45.79.126.72: failover
+    oldest_restore_time: '2025-02-10T20:15:07'
+    platform: rdbms-default
+    port: 11876
+    private_network:
+      public_access: true
+      subnet_id: 456
+      vpc_id: 123
+    region: ap-west
+    ssl_connection: true
+    status: active
+    total_disk_size_gb: 30
+    type: g6-standard-1
+    updated: '2025-02-10T20:25:55'
+    updates:
+      day_of_week: 4
+      duration: 4
+      frequency: weekly
+      hour_of_day: 16
+      pending: []
+    used_disk_size_gb: 0
+    version: 8.0.35
+  type: dict
+ssl_cert:
+  description: The SSL CA certificate for an accessible Managed PostgreSQL Database.
+  returned: always
+  sample:
+  - ca_certificate: LS0tLS1CRUdJ...==
+  type: dict
 """
 
 

@@ -88,10 +88,53 @@ class Module(LinodeModuleBase):
 
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get info about a Linode NAT Gateway Address.
+module: natgateway_address_info
+notes: []
+options:
+  address:
+    description:
+    - The address to retrieve information about.
+    required: true
+    type: str
+  id:
+    description:
+    - The ID of the NAT Gateway.
+    required: true
+    type: int
+requirements:
+- python >= 3
+short_description: Get info about a Linode NAT Gateway Address.
 """
 EXAMPLES = r"""
+- name: Get info about a NAT Gateway Address
+  linode.cloud.natgateway_address_info:
+    id: 123
+    address: 100.123.97.131
 """
 RETURN = r"""
+address:
+  description: The NAT Gateway Address in JSON serialized form.
+  returned: always
+  sample:
+  - address: 203.0.113.43
+    in_use: true
+    interface_count: 6
+    portset_assignments: 6
+    portset_capacity: 63
+  type: dict
 """
 
 if __name__ == "__main__":

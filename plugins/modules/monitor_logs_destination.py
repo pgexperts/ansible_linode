@@ -321,10 +321,307 @@ SPECDOC_META = SpecDocMeta(
 MUTABLE_FIELDS = {"details", "label", "type"}
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Manage logs destination that serves as a sync point for logs data. You need read_write
+  access to the scope to call this operation.
+module: monitor_logs_destination
+notes: []
+options:
+  details:
+    description:
+    - 'Settings for the destination. For type ''akamai_object_storage'': provide access_key_id,
+      access_key_secret, bucket_name, host and optionally path. For type ''custom_https'':
+      provide authentication, client_certificate_details, content_type, data_compression,
+      endpoint_url and optionally custom_headers.'
+    required: false
+    suboptions:
+      access_key_id:
+        description:
+        - 'The unique identifier assigned to the Object Storage key required for authentication
+          to the bucket. Run the List Object Storage keys operation and store the
+          id for the applicable key. (Required for type: akamai_object_storage)'
+        required: false
+        type: str
+      access_key_secret:
+        description:
+        - 'The Object Storage key''s secret key. This is used as a password to validate
+          the key. (Required for type: akamai_object_storage)'
+        required: false
+        type: str
+      authentication:
+        description:
+        - 'Authentication details required to access the endpoint_url. (Used for type:
+          custom_https)'
+        required: false
+        suboptions:
+          authentication_details:
+            aliases:
+            - details
+            description:
+            - Includes additional parameters necessary to define basic authentication.If
+              type is set to none, leave this object empty or out of a request.
+            required: false
+            suboptions:
+              basic_authentication_password:
+                description:
+                - The password tied to the basic_authentication_user, for basic authentication.
+                required: false
+                type: str
+              basic_authentication_user:
+                description:
+                - The user name for basic authentication.
+                required: false
+                type: str
+            type: dict
+          type:
+            choices:
+            - none
+            - basic
+            description:
+            - The type of authentication in use. This can be None for no authentication,
+              or basic for authentication using a username and password, set using
+              the details parameters.
+            required: false
+            type: str
+        type: dict
+      bucket_name:
+        description:
+        - 'The name of the Object Storage bucket. Run the List Object Storage buckets
+          operation and store the label for the target bucket. (Required for type:
+          akamai_object_storage)'
+        required: false
+        type: str
+      client_certificate_details:
+        description:
+        - 'Contains transport layer security (TLS) client certificate information
+          to additionally secure the connection for the request. (Used for type: custom_https)'
+        required: false
+        suboptions:
+          client_ca_certificate:
+            description:
+            - The certificate authority (CA) certificate used to verify a requesting
+              server's identity.
+            required: false
+            type: str
+          client_certificate:
+            description:
+            - The PEM-formatted digital certificate you want to authenticate requests
+              to your destination with.
+            required: false
+            type: str
+          client_private_key:
+            description:
+            - The private key in the non-encrypted PKCS8 format that authenticates
+              with the back-end server. If you want to use mutual authentication,
+              you need to provide both the client_certificate and the client_private_key.
+            required: false
+            type: str
+          tls_hostname:
+            description:
+            - The hostname that verifies the server's certificate and matches the
+              Subject Alternative Names (SANs) in the certificate. If not provided,
+              the API fetches the hostname from the endpoint_url.
+            required: false
+            type: str
+        type: dict
+      content_type:
+        choices:
+        - application/json
+        - application/json; charset=utf-8
+        description:
+        - 'The content type for requests to the endpoint_url. This can be application/json
+          for request bodies formatted as JSON, or application/json; charset=utf-8
+          for JSON-format content encoded using UTF-8.(Used for type: custom_https)'
+        required: false
+        type: str
+      custom_headers:
+        description:
+        - 'Pairs of parameters used to optionally include custom headers in the request.(Used
+          for type: custom_https)'
+        elements: dict
+        required: false
+        suboptions:
+          name:
+            description:
+            - The name of the custom header to include in the request.
+            required: true
+            type: str
+          value:
+            description:
+            - The body content for the custom header to include in the request.
+            required: true
+            type: str
+        type: list
+      data_compression:
+        choices:
+        - gzip
+        - None
+        description:
+        - 'Specifies whether data compression is applied to files included in a request.
+          This can be gzip to apply this compression format or None.(Used for type:
+          custom_https)'
+        required: false
+        type: str
+      endpoint_url:
+        description:
+        - 'The URL where the request will be sent. (Used for type: custom_https)'
+        required: false
+        type: str
+      host:
+        description:
+        - 'The hostname where the Object Storage bucket can be accessed. Run the List
+          Object Storage buckets operation and store the hostname for the target bucket.
+          (Required for type: akamai_object_storage)'
+        required: false
+        type: str
+      path:
+        description:
+        - 'Include this object to set a custom path for audit log storage in your
+          Object Storage bucket. (Optional for type: akamai_object_storage)'
+        required: false
+        type: str
+    type: dict
+  id:
+    description:
+    - The unique identifier assigned to the logs destination. Run the List logs destinations
+      operation and store the id for the applicable logs destination. Required for
+      updating.
+    required: false
+    type: int
+  label:
+    description:
+    - The name of the destination object. Used for display purposes.
+    required: false
+    type: str
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The desired state of the target.
+    required: true
+    type: str
+  type:
+    choices:
+    - akamai_object_storage
+    - custom_https
+    description:
+    - The type of destination for log data sync, either akamai_object_storage if Object
+      Storage is the destination, or custom_https for a unique URL
+    required: false
+    type: str
+  wait:
+    default: false
+    description:
+    - Wait for the logs destination ready.
+    required: false
+    type: bool
+  wait_timeout:
+    default: 600
+    description:
+    - The amount of time, in seconds, to wait for the logs destination.
+    required: false
+    type: int
+requirements:
+- python >= 3
+short_description: Manage logs destination that serves as a sync point for logs data.
+  You need read_write access to the scope to call this operation.
 """
 EXAMPLES = r"""
+- name: Create logs destination with akamai object storage type
+  linode.cloud.monitor_logs_destination:
+    label: test-logs-destination
+    type: akamai_object_storage
+    details:
+      access_key_id: '{{ access_key_id }}'
+      access_key_secret: '{{ access_key_secret }}'
+      bucket_name: '{{ bucket_name }}'
+      host: '{{ host }}'
+      path: test-path
+    state: present
+- name: Create logs destination with custom https endpoint type
+  linode.cloud.monitor_logs_destination:
+    label: test-logs-destination
+    type: custom_https
+    details:
+      authentication:
+        type: basic
+        details:
+          basic_authentication_user: '{{ basic_authentication_user }}'
+          basic_authentication_password: '{{ basic_authentication_password }}'
+      client_certificate_details:
+        client_certificate: '{{ client_certificate }}'
+        client_ca_certificate: '{{ client_ca_certificate }}'
+        client_private_key: '{{ client_private_key }}'
+        tls_hostname: my-site.com
+      content_type: application/json
+      custom_headers:
+      - name: Cache-Control
+        value: max-age=0
+      data_compression: gzip
+      endpoint_url: https://my-site.com/log-storage/basicAuth
+    state: present
+- name: Update logs destination
+  linode.cloud.monitor_logs_destination:
+    id: 12345
+    label: test-logs-updated
+    state: present
+- name: Delete logs destination
+  linode.cloud.monitor_logs_destination:
+    id: 12345
+    state: absent
 """
 RETURN = r"""
+logs_destination:
+  description: The logs destination in JSON serialized form.
+  returned: always
+  sample:
+  - created: '2025-07-20 09:45:13'
+    created_by: John Q. Linode
+    details:
+      access_key_id: 123
+      bucket_name: primary-bucket
+      host: primary-bucket-1.us-iad-12.linodeobjects.com
+      path: audit-logs
+    id: 12345
+    label: OBJ_logs_destination
+    status: active
+    type: akamai_object_storage
+    updated: '2025-07-21 12:41:09'
+    updated_by: Jane Q. Linode
+    version: 1
+  - created: '2025-07-20T09:45:13'
+    created_by: John Q. Linode
+    details:
+      authentication:
+        details:
+          basic_authentication_password: p@$$w0Rd
+          basic_authentication_user: John_Q
+        type: basic
+      client_certificate_details: {}
+      content_type: application/json
+      custom_headers:
+      - name: Cache-Control
+        value: max-age=0
+      data_compression: gzip
+      endpoint_url: https://my-site.com/log-storage/database-info
+    id: 12346
+    label: custom_logs_destination
+    type: custom_https
+    updated: '2025-07-21T12:41:09'
+    updated_by: Jane Q. Linode
+  type: dict
 """
 
 

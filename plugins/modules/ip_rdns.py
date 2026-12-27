@@ -63,10 +63,96 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Manage a Linode IP address's rDNS.
+module: ip_rdns
+notes: []
+options:
+  address:
+    description:
+    - The IP address.
+    required: true
+    type: str
+  rdns:
+    description:
+    - The desired RDNS value.
+    required: false
+    type: str
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The state of this rDNS of the IP address.
+    required: false
+    type: str
+requirements:
+- python >= 3
+short_description: Manage a Linode IP address's rDNS.
 """
 EXAMPLES = r"""
+- name: Update reverse DNS
+  linode.cloud.ip_rdns:
+    state: present
+    address: 97.107.143.141
+    rdns: 97.107.143.141.nip.io
+- name: Remove the reverse DNS
+  linode.cloud.ip_rdns:
+    state: absent
+    address: 97.107.143.141
 """
 RETURN = r"""
+ip:
+  description: The updated IP address with the new reverse DNS in JSON serialized
+    form.
+  returned: always
+  sample:
+  - address: 97.107.143.141
+    assigned_entity: null
+    gateway: 97.107.143.1
+    interface_id: 1234
+    linode_id: 123
+    prefix: 24
+    public: true
+    rdns: test.example.org
+    region: us-east
+    reserved: false
+    subnet_mask: 255.255.255.0
+    tags: []
+    type: ipv4
+    vpc_nat_1_1:
+      address: 139.144.244.36
+      subnet_id: 194
+      vpc_id: 242
+  - address: 97.107.143.141
+    assigned_entity: null
+    gateway: 97.107.143.1
+    interface_id: null
+    linode_id: 123
+    prefix: 24
+    public: true
+    rdns: test.example.org
+    region: us-east
+    reserved: false
+    subnet_mask: 255.255.255.0
+    tags: []
+    type: ipv4
+    vpc_nat_1_1:
+      address: 139.144.244.36
+      subnet_id: 194
+      vpc_id: 242
+  type: dict
 """
 
 

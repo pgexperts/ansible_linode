@@ -33,10 +33,42 @@ module = InfoModule(
 SPECDOC_META = module.spec
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get info about a Linode NAT Gateway Settings.
+module: natgateway_settings_info
+notes: []
+options: {}
+requirements:
+- python >= 3
+short_description: Get info about a Linode NAT Gateway Settings.
 """
 EXAMPLES = r"""
+- name: Get info about the current NAT Gateway settings
+  linode.cloud.natgateway_settings_info: {}
 """
 RETURN = r"""
+settings:
+  description: The returned NAT Gateway Settings.
+  returned: always
+  sample:
+  - allowed_ports_per_interface:
+    - 4096
+    - 8192
+    - 16384
+    maximum_autoscaling_addresses_per_natgateway: 100
+    maximum_reserved_addresses_per_natgateway: 100
+  type: dict
 """
 
 if __name__ == "__main__":

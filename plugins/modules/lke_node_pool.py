@@ -235,10 +235,238 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Manage Linode LKE cluster node pools.
+module: lke_node_pool
+notes: []
+options:
+  autoscaler:
+    description:
+    - When enabled, the number of nodes autoscales within the defined minimum and
+      maximum values.
+    required: false
+    suboptions:
+      enabled:
+        description:
+        - Whether autoscaling is enabled for this Node Pool.
+        - 'NOTE: Subsequent playbook runs will override nodes created by the cluster
+          autoscaler.'
+        required: false
+        type: bool
+      max:
+        description:
+        - The maximum number of nodes to autoscale to. Defaults to the value provided
+          by the count field.
+        required: false
+        type: int
+      min:
+        description:
+        - "The minimum number of nodes to autoscale to. Defaults to the Node Pool\u2019\
+          s count."
+        required: false
+        type: int
+    type: dict
+  cluster_id:
+    description:
+    - The ID of the LKE cluster that contains this node pool.
+    required: true
+    type: int
+  count:
+    description:
+    - The number of nodes in the Node Pool.
+    required: false
+    type: int
+  disk_encryption:
+    choices:
+    - disabled
+    - enabled
+    description:
+    - Local disk encryption setting for this LKE node pool.
+    required: false
+    type: str
+  disks:
+    description:
+    - "This Node Pool\u2019s custom disk layout. Each item in this array will create\
+      \ a new disk partition for each node in this Node Pool."
+    elements: dict
+    required: false
+    suboptions:
+      size:
+        description:
+        - The size of this custom disk partition in MB.
+        required: true
+        type: int
+      type:
+        choices:
+        - raw
+        - ext4
+        description:
+        - "This custom disk partition\u2019s filesystem type."
+        required: true
+        type: str
+    type: list
+  firewall_id:
+    description:
+    - Firewall ID for the Node Pool.
+    required: false
+    type: int
+  k8s_version:
+    description:
+    - 'The desired Kubernetes version for this Kubernetes '
+    - 'Node Pool in the format of <major>.<minor>, and the '
+    - latest supported patch version.
+    - 'NOTE: Only available for LKE Enterprise to support node pool upgrades. '
+    - This field may not currently be available to all users and is under v4beta.
+    required: false
+    type: str
+  label:
+    description:
+    - A unique label for this Node Pool.
+    required: false
+    type: str
+  labels:
+    description:
+    - Key-value pairs added as labels to nodes in the node pool. Labels help classify
+      your nodes and to easily select subsets of objects.
+    required: false
+    type: dict
+  skip_polling:
+    default: false
+    description:
+    - If true, the module will not wait for all nodes in the node pool to be ready.
+    required: false
+    type: bool
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The desired state of the target.
+    required: true
+    type: str
+  tags:
+    description:
+    - An array of tags applied to this object.
+    - Tags must be unique as they are used by the `lke_node_pool` module to uniquely
+      identify node pools.
+    elements: str
+    required: true
+    type: list
+  taints:
+    description:
+    - Kubernetes taints to add to node pool nodes. Taints help control how pods are
+      scheduled onto nodes, specifically allowing them to repel certain pods.
+    required: false
+    suboptions:
+      effect:
+        choices:
+        - NoSchedule
+        - PreferNoSchedule
+        - NoExecute
+        description:
+        - The Kubernetes taint effect.
+        required: true
+        type: str
+      key:
+        description:
+        - The Kubernetes taint key.
+        required: true
+        type: str
+      value:
+        description:
+        - The Kubernetes taint value.
+        required: true
+        type: str
+    type: list
+  type:
+    description:
+    - The Linode Type for all of the nodes in the Node Pool.
+    - Required if `state` == `present`.
+    required: false
+    type: str
+  update_strategy:
+    choices:
+    - rolling_update
+    - on_recycle
+    description:
+    - Upgrade strategy describes the available upgrade strategies.
+    - 'NOTE: Only available for LKE Enterprise to support node pool upgrades. '
+    - This field may not currently be available to all users and is under v4beta.
+    required: false
+    type: str
+  wait_timeout:
+    default: 600
+    description:
+    - The period to wait for the node pool to be ready in seconds.
+    required: false
+    type: int
+requirements:
+- python >= 3
+short_description: Manage Linode LKE cluster node pools.
 """
 EXAMPLES = r"""
+- name: Create a Linode LKE node pool
+  linode.cloud.lke_node_pool:
+    cluster_id: 12345
+    tags:
+    - my-pool
+    count: 3
+    type: g6-standard-2
+    state: present
+- name: Create a Linode LKE node pool with autoscaler
+  linode.cloud.lke_node_pool:
+    cluster_id: 12345
+    tags:
+    - my-pool
+    count: 3
+    type: g6-standard-2
+    autoscaler:
+      enabled: true
+      min: 1
+      max: 3
+    state: present
+- name: Delete a Linode LKE node pool
+  linode.cloud.lke_node_pool:
+    cluster_id: 12345
+    tags:
+    - my-pool
+    state: absent
 """
 RETURN = r"""
+node_pool:
+  description: The Node Pool in JSON serialized form.
+  returned: always
+  sample:
+  - autoscaler:
+      enabled: true
+      max: 12
+      min: 3
+    count: 6
+    disk_encryption: enabled
+    disks:
+    - size: 1024
+      type: ext-4
+    id: 456
+    nodes:
+    - id: '123456'
+      instance_id: 123458
+      status: ready
+    tags:
+    - example tag
+    - another example
+    type: g6-standard-4
+  type: dict
 """
 
 

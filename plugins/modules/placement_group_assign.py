@@ -56,10 +56,58 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Manages a single assignment between a Linode and a Placement Group.
+module: placement_group_assign
+notes: []
+options:
+  linode_id:
+    description:
+    - The Linode ID to assign or unassign to the Placement Group.
+    required: true
+    type: int
+  placement_group_id:
+    description:
+    - The ID of the Placement Group for this assignment.
+    required: true
+    type: int
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The desired state of the target.
+    required: true
+    type: str
+requirements:
+- python >= 3
+short_description: Manages a single assignment between a Linode and a Placement Group.
 """
 EXAMPLES = r"""
+- name: Assign a Linode to a placement group
+  linode.cloud.placement_group_assign:
+    placement_group_id: 123
+    linode_id: 111
+    state: present
+- name: Unassign a Linode from a placement group
+  linode.cloud.placement_group_assign:
+    placement_group_id: 123
+    linode_id: 111
+    state: absent
 """
 RETURN = r"""
+{}
 """
 
 

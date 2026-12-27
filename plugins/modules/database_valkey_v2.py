@@ -273,10 +273,365 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Create, read, and update a Linode Valkey database.
+module: database_valkey_v2
+notes: []
+options:
+  allow_list:
+    description:
+    - A list of IP addresses and CIDR ranges that can access the Managed Database.
+    elements: str
+    required: false
+    type: list
+  cluster_size:
+    description:
+    - The number of Linode instance nodes deployed to the Managed Database.
+    required: false
+    type: int
+  detach_private_network:
+    default: false
+    description:
+    - If true, the Managed Database will be detached from its current private network
+      when `private_network` is null.
+    - If the Managed Database is not currently attached to a private network or the
+      private_network field is specified, this option has no effect.
+    - This is not necessary when switching between VPC subnets.
+    required: false
+    type: bool
+  engine:
+    description:
+    - The Managed Database engine in engine/version format.
+    required: false
+    type: str
+  engine_config:
+    description:
+    - Various parameters used to configure this database's underlying engine.
+    - 'NOTE: If a configuration parameter is not current accepted by this field, configure
+      using the linode.cloud.api_request module.'
+    required: false
+    suboptions:
+      backup_hour:
+        description:
+        - The hour of day (UTC) when the backup starts.
+        required: false
+        type: int
+      backup_minute:
+        description:
+        - The minute of the hour when the backup starts.
+        required: false
+        type: int
+      frequent_snapshots:
+        description:
+        - Enable frequent local RDB snapshots.
+        required: false
+        type: bool
+      valkey_acl_channels_default:
+        choices:
+        - allchannels
+        - resetchannels
+        description:
+        - The default ACL for pub/sub channels.
+        required: false
+        type: str
+      valkey_active_expire_effort:
+        description:
+        - The effort used to expire active keys.
+        required: false
+        type: int
+      valkey_activedefrag:
+        description:
+        - Enable active memory defragmentation.
+        required: false
+        type: bool
+      valkey_lfu_decay_time:
+        description:
+        - The LFU counter decay time.
+        required: false
+        type: int
+      valkey_lfu_log_factor:
+        description:
+        - The LFU counter logarithm factor.
+        required: false
+        type: int
+      valkey_maxmemory_policy:
+        choices:
+        - noeviction
+        - allkeys-lru
+        - volatile-lru
+        - allkeys-random
+        - volatile-random
+        - volatile-ttl
+        - volatile-lfu
+        - allkeys-lfu
+        description:
+        - The policy used when Valkey reaches maxmemory.
+        required: false
+        type: str
+      valkey_number_of_databases:
+        description:
+        - The number of databases available in the Valkey instance.
+        required: false
+        type: int
+      valkey_persistence:
+        choices:
+        - 'off'
+        - rdb
+        description:
+        - The Valkey persistence mode.
+        - When set to off, backup scheduling and maintenance updates are not supported.
+        required: false
+        type: str
+      valkey_pubsub_client_output_buffer_limit:
+        description:
+        - The pub/sub client output buffer limit.
+        required: false
+        type: int
+      valkey_timeout:
+        description:
+        - The number of seconds before an idle client connection closes.
+        required: false
+        type: int
+    type: dict
+  fork:
+    description:
+    - Information about a Valkey database to fork from.
+    - restore_time must be one of the source database's available_restore_times values.
+    required: false
+    suboptions:
+      restore_time:
+        description:
+        - The timestamp to restore from. Must be one of the source database's available_restore_times
+          values.
+        required: true
+        type: str
+      source:
+        description:
+        - The instance ID of the database to fork from.
+        required: true
+        type: int
+    type: dict
+  label:
+    description:
+    - The label of the Managed Database.
+    required: false
+    type: str
+  private_network:
+    description:
+    - Restricts access to this database using a virtual private cloud (VPC) that you've
+      configured in the region where the database will live.
+    required: false
+    suboptions:
+      public_access:
+        default: false
+        description:
+        - Set to `true` to allow clients outside of the VPC to connect to the database
+          using a public IP address.
+        required: false
+        type: bool
+      subnet_id:
+        description:
+        - The ID of the VPC subnet to restrict access to this database using.
+        required: true
+        type: int
+      vpc_id:
+        description:
+        - The ID of the virtual private cloud (VPC) to restrict access to this database
+          using
+        required: true
+        type: int
+    type: dict
+  region:
+    description:
+    - The region of the Managed Database.
+    required: false
+    type: str
+  state:
+    choices:
+    - resume
+    - suspend
+    - present
+    - absent
+    description:
+    - The desired state of the Managed Database.
+    required: true
+    type: str
+  type:
+    description:
+    - The Linode Instance type used by the Managed Database for its nodes.
+    - Must support Valkey; see GET /databases/types.
+    required: false
+    type: str
+  updates:
+    description:
+    - Configuration settings for automated patch update maintenance for the Managed
+      Database.
+    required: false
+    suboptions:
+      day_of_week:
+        choices:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        description:
+        - The day to perform maintenance. 1=Monday, 2=Tuesday, etc.
+        required: true
+        type: int
+      duration:
+        description:
+        - The maximum maintenance window time in hours.
+        required: true
+        type: int
+      frequency:
+        choices:
+        - weekly
+        default: weekly
+        description:
+        - The frequency at which maintenance occurs.
+        required: false
+        type: str
+      hour_of_day:
+        description:
+        - The hour to begin maintenance based in UTC time.
+        required: true
+        type: int
+    type: dict
+  wait_timeout:
+    default: 2700
+    description:
+    - The maximum number of seconds a poll operation can take before raising an error.
+    required: false
+    type: int
+requirements:
+- python >= 3
+short_description: Create, read, and update a Linode Valkey database.
 """
 EXAMPLES = r"""
+- name: Create a basic Valkey database
+  linode.cloud.database_valkey_v2:
+    label: my-db
+    region: us-mia
+    engine: valkey/8.1
+    type: g6-dedicated-2
+    allow_list:
+    - 0.0.0.0/0
+    state: present
+- name: Create a three-node Valkey database
+  linode.cloud.database_valkey_v2:
+    label: my-db
+    region: us-mia
+    engine: valkey/8.1
+    type: g6-dedicated-4
+    cluster_size: 3
+    state: present
+- name: Create a Valkey database with maintenance and engine configuration
+  linode.cloud.database_valkey_v2:
+    label: my-db
+    region: us-mia
+    engine: valkey/8.1
+    type: g6-dedicated-2
+    engine_config:
+      backup_hour: 3
+      backup_minute: 30
+      frequent_snapshots: true
+      valkey_persistence: rdb
+    updates:
+      duration: 4
+      frequency: weekly
+      hour_of_day: 16
+      day_of_week: 4
+    state: present
+- name: Restore a Valkey database from an available snapshot
+  linode.cloud.database_valkey_v2:
+    label: my-restored-db
+    region: us-mia
+    engine: valkey/8.1
+    type: g6-dedicated-2
+    fork:
+      source: 12345
+      restore_time: '2026-10-05T14:00:00'
+    state: present
+- name: Delete a Valkey database
+  linode.cloud.database_valkey_v2:
+    label: my-db
+    state: absent
 """
 RETURN = r"""
+credentials:
+  description: The root username and password for an accessible Managed Valkey Database.
+  returned: always
+  sample:
+  - password: s3cur3P@ssw0rd
+    username: akmadmin
+  type: dict
+database:
+  description: The database in JSON serialized form.
+  returned: always
+  sample:
+  - allow_list:
+    - 10.0.0.3/32
+    available_restore_times:
+    - '2026-10-05T14:00:00'
+    cluster_size: 3
+    created: '2026-10-05T13:10:20'
+    encrypted: true
+    engine: valkey
+    engine_config:
+      backup_hour: 3
+      backup_minute: 30
+      frequent_snapshots: true
+      valkey_persistence: rdb
+    fork:
+      restore_time: '2026-10-05T14:00:00'
+      source: 12344
+    hosts:
+      primary: a225891-akamai-prod-1798333-default.g2a.akamaidb.net
+    id: 12345
+    label: my-db
+    members:
+      172.104.207.136: primary
+    platform: rdbms-default
+    port: 11876
+    private_network:
+      public_access: true
+      subnet_id: 456
+      vpc_id: 123
+    region: us-mia
+    ssl_connection: true
+    status: active
+    total_disk_size_gb: 30
+    type: g6-dedicated-2
+    updated: '2026-10-05T14:25:55'
+    updates:
+      day_of_week: 4
+      duration: 4
+      frequency: weekly
+      hour_of_day: 16
+      pending: []
+    used_disk_size_gb: 0
+    version: 8.1.0
+  type: dict
+ssl_cert:
+  description: The SSL CA certificate for an accessible Managed Valkey Database.
+  returned: always
+  sample:
+  - ca_certificate: LS0tLS1CRUdJ...==
+  type: dict
 """
 
 

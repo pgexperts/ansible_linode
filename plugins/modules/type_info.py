@@ -49,10 +49,60 @@ module = InfoModule(
 SPECDOC_META = module.spec
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Get info about a Linode Type.
+module: type_info
+notes: []
+options:
+  id:
+    description:
+    - The ID of the Type to resolve.
+    required: true
+    type: str
+requirements:
+- python >= 3
+short_description: Get info about a Linode Type.
 """
 EXAMPLES = r"""
+- name: Get info about a Linode type by ID
+  linode.cloud.type_info:
+    id: g6-standard-2
 """
 RETURN = r"""
+type:
+  description: The returned Type.
+  returned: always
+  sample:
+  - addons:
+      backups:
+        price:
+          hourly: 0.008
+          monthly: 5
+    class: standard
+    disk: 81920
+    gpus: 0
+    id: g6-standard-2
+    label: Linode 4GB
+    memory: 4096
+    network_out: 1000
+    price:
+      hourly: 0.03
+      monthly: 20
+    successor: null
+    transfer: 4000
+    vcpus: 2
+  type: dict
 """
 
 if __name__ == "__main__":

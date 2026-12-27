@@ -104,10 +104,117 @@ SPECDOC_META = SpecDocMeta(
 MUTABLE_FIELDS: Set[str] = {"address", "mode", "weight"}
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Manage Linode NodeBalancer Nodes.
+module: nodebalancer_node
+notes: []
+options:
+  address:
+    description:
+    - 'The IP address where this backend can be reached. It must match the NodeBalancer''s
+      backend connectivity: private IPv4 for legacy, public IPv6 in [IPv6]:port format
+      for ipv6, or an address in the attached VPC subnet for vpc.'
+    required: false
+    type: str
+  config_id:
+    description:
+    - The ID of the NodeBalancer Config that contains this node.
+    required: true
+    type: int
+  label:
+    description:
+    - The label for this node. This is used to identify nodes within a config.
+    required: true
+    type: str
+  mode:
+    choices:
+    - accept
+    - reject
+    - drain
+    - backup
+    description:
+    - The mode this NodeBalancer should use when sending traffic to this backend.
+    required: false
+    type: str
+  nodebalancer_id:
+    description:
+    - The ID of the NodeBalancer that contains this node.
+    required: true
+    type: int
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - Whether the NodeBalancer node should be present or absent.
+    required: true
+    type: str
+  subnet_id:
+    description:
+    - The ID of the VPC subnet for this backend node. Required for VPC backend nodes.
+    required: false
+    type: int
+  weight:
+    description:
+    - Nodes with a higher weight will receive more traffic.
+    required: false
+    type: int
+requirements:
+- python >= 3
+short_description: Manage Linode NodeBalancer Nodes.
 """
 EXAMPLES = r"""
+- name: Create a NodeBalancer
+  linode.cloud.nodebalancer:
+    label: my-nodebalancer
+    region: us-east
+    state: present
+    configs:
+    - port: 80
+      protocol: http
+      algorithm: roundrobin
+  register: nodebalancer_result
+- name: Create an Instance
+  linode.cloud.instance:
+    label: my-instance
+    region: us-east
+    private_ip: true
+    type: g6-standard-1
+    state: present
+  register: instance_result
+- name: Attach the Instance to the NodeBalancer
+  linode.cloud.nodebalancer_node:
+    nodebalancer_id: nodebalancer_result.node_balancer.id
+    config_id: nodebalancer_result.configs[0].id
+    label: my-node
+    address: '{{ instance_result.instance.ipv4[1] }}:80'
+    state: present
 """
 RETURN = r"""
+node:
+  description: The NodeBalancer Node in JSON serialized form.
+  returned: always
+  sample:
+  - address: 123.123.123.123:80
+    config_id: 12345
+    id: 12345
+    label: mynode
+    mode: accept
+    nodebalancer_id: 12345
+    status: Unknown
+    weight: 10
+  type: dict
 """
 
 

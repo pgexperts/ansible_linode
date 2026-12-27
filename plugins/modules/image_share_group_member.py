@@ -67,10 +67,73 @@ SPECDOC_META = SpecDocMeta(
 )
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Manage an Image Share Group Member.
+module: image_share_group_member
+notes: []
+options:
+  label:
+    description:
+    - This Image Share Group Member's unique label.
+    required: true
+    type: str
+  sharegroup_id:
+    description:
+    - The ID of the Image Share Group this member belongs to.
+    required: true
+    type: int
+  state:
+    choices:
+    - present
+    - absent
+    description:
+    - The desired state of the target.
+    required: true
+    type: str
+  token:
+    description:
+    - A single-use Image Share Group Token provided by the Consumer. This value is
+      required when creating a member and is never returned.
+    required: false
+    type: str
+requirements:
+- python >= 3
+short_description: Manage an Image Share Group Member.
 """
 EXAMPLES = r"""
+- name: Create an image share group member
+  linode.cloud.image_share_group_member:
+    label: my-sharegroup-member
+    token: abcdefghijklmnopqrstuvwxyz1234567890
+    state: present
+- name: Delete an image share group member
+  linode.cloud.image_share_group_member:
+    label: my-sharegroup-member
+    state: absent
 """
 RETURN = r"""
+image_share_group_member:
+  description: The Image Share Group Member in JSON serialized form.
+  returned: always
+  sample:
+  - created: '2016-03-16T17:30:49'
+    expiry: '2016-03-18T17:30:49'
+    label: my-sharegroup-member
+    status: active
+    token_uuid: 24wef-243qg-45wgg-q343q
+    updated: '2016-03-18T17:30:49'
+  type: dict
 """
 
 

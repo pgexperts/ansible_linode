@@ -86,10 +86,81 @@ SPECDOC_META = SpecDocMeta(
 
 
 DOCUMENTATION = r"""
+author:
+- Luke Murphy (@decentral1se)
+- Charles Kenney (@charliekenney23)
+- Phillip Campbell (@phillc)
+- Lena Garber (@lbgarber)
+- Jacob Riddle (@jriddle)
+- Zhiwei Liang (@zliang)
+- Ye Chen (@yechen)
+- Youjung Kim (@ykim)
+- Vinay Shanthegowda (@vshanthe)
+- Erik Zilber (@ezilber)
+description:
+- Configure the firewall settings for the account.
+module: firewall_settings
+notes: []
+options:
+  default_firewall_ids:
+    description:
+    - The default firewall ID for a `linode`, `nodebalancer`, `public_interface`,
+      or `vpc_interface`. Default firewalls can't be deleted or disabled.
+    required: false
+    suboptions:
+      linode:
+        description:
+        - The Linode's default firewall.
+        required: false
+        type: int
+      nodebalancer:
+        description:
+        - The NodeBalancer's default firewall.
+        required: false
+        type: int
+      public_interface:
+        description:
+        - The public interface's default firewall.
+        required: false
+        type: int
+      vpc_interface:
+        description:
+        - The VPC interface's default firewall.
+        required: false
+        type: int
+    type: dict
+  state:
+    choices:
+    - present
+    description:
+    - The desired state of the target.
+    required: false
+    type: str
+requirements:
+- python >= 3
+short_description: Configure the firewall settings for the account.
 """
 EXAMPLES = r"""
+- name: Update the default firewall settings
+  linode.cloud.firewall_settings:
+    default_firewall_ids:
+      linode: 123456
+      nodebalancer: 123456
+      public_interface: 123456
+      vpc_interface: 123456
 """
 RETURN = r"""
+default_firewall_ids:
+  description: The default firewall ID for a `linode`, `nodebalancer`, `public_interface`,
+    or `vpc_interface`. Default firewalls can't be deleted or disabled.
+  returned: always
+  sample:
+  - default_firewall_ids:
+      linode: 123456
+      nodebalancer: 123456
+      public_interface: 123456
+      vpc_interface: 123456
+  type: dict
 """
 
 
